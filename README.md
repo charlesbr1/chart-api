@@ -4,7 +4,9 @@ English · [Français](README.fr.md)
 
 Chart API is an embeddable JavaScript library for interactive charts and virtualized data grids. It ships 25 Cartesian chart types, nine radial types, a treemap and a data grid. Charts use WebGPU for flat views and 3D relief. Your application supplies the data and the container for each component.
 
-[![Candlestick chart rendered by Chart API](docs/gallery/candle.webp)](docs/GALLERY.md)
+| Flat candlesticks | Candlesticks in 3D |
+| --- | --- |
+| [![Flat candlestick chart](docs/gallery/candle.webp)](docs/GALLERY.md#price-charts) | [![Tilted chart showing candlesticks with volume-driven depth](docs/gallery/candle-tilt.webp)](docs/GALLERY.md#price-charts) |
 
 [Browse the chart gallery](docs/GALLERY.md) · [Read the integration guide](docs/API.md) · [Download the browser build](https://github.com/charlesbr1/chart-api/releases/tag/v0.1.0-dev)
 

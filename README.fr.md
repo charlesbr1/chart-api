@@ -4,7 +4,9 @@
 
 Chart API est une bibliothèque JavaScript intégrable pour les graphiques interactifs et les grilles de données virtualisées. Elle propose 25 types cartésiens, neuf types radiaux, une carte arborescente et une grille. WebGPU assure le rendu des graphiques à plat et en relief. L’application fournit les données et l’élément qui accueille chaque composant.
 
-[![Graphique en chandeliers rendu par Chart API](docs/gallery/candle.webp)](docs/GALLERY.fr.md)
+| Chandeliers à plat | Chandeliers en 3D |
+| --- | --- |
+| [![Graphique en chandeliers à plat](docs/gallery/candle.webp)](docs/GALLERY.fr.md#graphiques-de-prix) | [![Graphique incliné avec des chandeliers dont la profondeur dépend du volume](docs/gallery/candle-tilt.webp)](docs/GALLERY.fr.md#graphiques-de-prix) |
 
 [Parcourir la galerie](docs/GALLERY.fr.md) · [Lire le guide d’intégration](docs/API.fr.md) · [Télécharger la version navigateur](https://github.com/charlesbr1/chart-api/releases/tag/v0.1.0-dev)
 

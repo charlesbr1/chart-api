@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart API example</title>
+<link rel="stylesheet" href="../dist/chart.css">
+<style>
+  body { margin: 24px auto; padding-inline: 16px; max-width: 780px; color: #ededf2; background: #12151d; font: 15px system-ui; }
+  #chart, #radial, #grid { height: 280px; border: 1px solid #343849; border-radius: 10px; margin-block: 18px; }
+  #grid { height: 190px; overflow: hidden; }
+</style>
+<h1>Chart API</h1>
+<div id="chart"></div>
+<div id="radial"></div>
+<div id="grid"></div>
+<script type="module">
+  import {
+    attachDatagrid, categoricalColumn, createChart, createRadialChart, numericColumn, tableOf,
+  } from '../dist/chart-api.js';
+
+  const chart = createChart(document.querySelector('#chart'));
+  chart.setScaleMode('linear');
+  const bars = Array.from({ length: 60 }, (_, index) => {
+    const open = 96 + 7 * Math.sin((index - 1) / 5) + index / 5;
+    const close = 96 + 7 * Math.sin(index / 5) + index / 5;
+    return {
+      time: 1767225600 + 86400 * index,
+      open,
+      high: Math.max(open, close) + 2,
+      low: Math.min(open, close) - 2,
+      close,
+      volume: 100 + index * 10,
+    };
+  });
+  chart.setData(bars);
+  const radial = createRadialChart(document.querySelector('#radial'), { type: 'donut', motion: 'off' });
+  radial.setData([{ label: 'Alpha', value: 30 }, { label: 'Beta', value: 60 }, { label: 'Gamma', value: 10 }]);
+
+  const grid = attachDatagrid(document.querySelector('#grid'));
+  grid.setTable(
+    tableOf([categoricalColumn('Name', ['Alpha', 'Beta', 'Gamma']), numericColumn('Value', [30, 60, 10])]),
+    [{ key: 'Name', title: 'Name' }, { key: 'Value', title: 'Value' }],
+  );
+
+  window.addEventListener('pagehide', () => {
+    chart.destroy();
+    radial.destroy();
+    grid.dispose();
+  }, { once: true });
+</script>
+</html>

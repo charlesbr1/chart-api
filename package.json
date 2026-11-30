@@ -1,0 +1,38 @@
+{
+  "name": "chart-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Embeddable browser charting and datagrid API with WebGPU rendering",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/chart-api.js"
+    },
+    "./chart.css": "./dist/chart.css",
+    "./dist/*": "./dist/*"
+  },
+  "files": [
+    "dist/",
+    "licenses/"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:det-math": "node scripts/build-det-math.mjs",
+    "test": "npm run build && node scripts/check-types.mjs && node --test test/*.test.mjs src/chart/*.test.mjs src/chart-render/*.test.mjs",
+    "test:browser": "npm run build && node --test test/browser.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "assemblyscript": "0.27.37",
+    "esbuild": "0.25.12",
+    "playwright": "1.61.1",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@webgpu/types": "0.1.71"
+  }
+}

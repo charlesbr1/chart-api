@@ -1,0 +1,4422 @@
+/* Chart component styles scoped to the standalone mount points. */
+:where(.chart-api-host,.chart-api-grid) {
+  --bg-rgb:  6, 7, 10;
+  --bg-2-rgb:  10, 12, 18;
+  --text-rgb:  237, 237, 242;
+  --muted-rgb:  140, 142, 152;
+  --mint-rgb:  34, 211, 163;
+  --ruby-rgb:  255, 85, 119;
+  --sky-rgb:  76, 201, 240;
+  --text:  rgb(var(--text-rgb));
+  --muted:  rgb(var(--muted-rgb));
+  --line:  rgba(var(--text-rgb), 0.07);
+  --line-2:  rgba(var(--text-rgb), 0.12);
+  --mint:  rgb(var(--mint-rgb));
+  --ruby:  rgb(var(--ruby-rgb));
+  --sky:  rgb(var(--sky-rgb));
+  --amber-rgb:  245, 200, 80;
+  --amber:  rgb(var(--amber-rgb));
+  --ui-glass-bg:  rgba(var(--bg-rgb), 0.5);
+  --ui-glass-blur:  blur(13px) saturate(1.3);
+  --radius-sm:  4px;
+  color-scheme: dark;
+  min-width: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: system-ui, sans-serif;
+}
+.chart-api-host {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+}
+:where(.chart-api-host,.chart-api-grid) :where(*, *::before, *::after) { box-sizing: border-box; }
+:where(.chart-api-host,.chart-api-grid) [hidden] { display: none !important; }
+.chart-api-host .chart-a11y-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:where(.chart-api-host,.chart-api-grid) .combo__opt.is-focus {
+  background:rgba(var(--mint-rgb),0.10);
+  color:var(--mint);
+}
+
+:where(.chart-api-host,.chart-api-grid) .combo__opt.is-current {
+  color:var(--mint);
+  background:rgba(var(--mint-rgb),0.06);
+  font-weight:600;
+}
+
+:where(.chart-api-host,.chart-api-grid) .combo__opt.is-disabled {
+  color:var(--muted);
+  cursor:default;
+}
+
+:where(.chart-api-host,.chart-api-grid) .combo__opt.is-disabled.is-focus,
+:where(.chart-api-host,.chart-api-grid) .combo__opt.is-disabled:hover {
+  background:transparent;
+  color:var(--muted);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  touch-action:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-tl-chrome {
+  position:absolute;
+  top:calc(12px + var(--zi-top-h, 0px));
+  left:calc(14px + var(--zi-left-w, 0px));
+  z-index:6;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:4px;
+  max-width:calc(100% - 160px);
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ohlc-legend {
+  display:none;
+  align-items:baseline;
+  gap:7px;
+  flex-wrap:wrap;
+  max-width:100%;
+  font-family:monospace;
+  font-size:0.68rem;
+  line-height:1.4;
+  padding:2px 7px;
+  border-radius:6px;
+  background:rgba(var(--bg-rgb),0.55);
+  pointer-events:none;
+  white-space:nowrap;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ohlc-legend.on {
+  display:flex;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ohlc-legend .ohlc-lbl {
+  color:var(--muted);
+  margin-right:-4px;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ohlc-legend .ohlc-val {
+  color:var(--text);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ohlc-legend .ohlc-val.up {
+  color:#1FB68D;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ohlc-legend .ohlc-val.dn {
+  color:#DB4B68;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend {
+  display:none;
+  flex-direction:column;
+  gap:2px;
+  pointer-events:none;
+  font-family:monospace;
+  font-size:0.66rem;
+  line-height:1.3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend.on {
+  display:flex;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__row {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  width:fit-content;
+  padding:1px 5px 1px 6px;
+  border-radius:5px;
+  background:rgba(var(--bg-rgb),0.5);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__row.is-hidden {
+  opacity:0.45;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__swatch {
+  width:9px;
+  height:9px;
+  flex:0 0 auto;
+  border-radius:2px;
+  background:var(--muted);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__label {
+  border:0;
+  background:none;
+  padding:0;
+  margin:0;
+  font:inherit;
+  line-height:inherit;
+  text-align:left;
+  color:var(--text);
+  white-space:nowrap;
+  pointer-events:auto;
+  cursor:pointer;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__label:hover:not(:disabled) {
+  color:rgb(var(--mint-rgb));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__label:focus-visible {
+  color:rgb(var(--mint-rgb));
+  outline:2px solid rgba(var(--mint-rgb),0.6);
+  outline-offset:1px;
+  border-radius:3px;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__label:disabled {
+  cursor:default;
+  pointer-events:none;
+  color:var(--text);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__rm {
+  pointer-events:auto;
+  cursor:pointer;
+  border:0;
+  background:none;
+  padding:0 1px;
+  margin-left:1px;
+  color:var(--muted);
+  font-size:0.9rem;
+  line-height:1;
+  opacity:0.55;
+  transition:color 0.15s,opacity 0.15s;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__rm:hover {
+  color:var(--text);
+  opacity:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__rm:focus-visible {
+  color:var(--text);
+  opacity:1;
+  outline:2px solid rgba(var(--mint-rgb),0.6);
+  outline-offset:1px;
+  border-radius:3px;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__gone {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  width:fit-content;
+  padding:1px 5px 1px 6px;
+  border-radius:5px;
+  background:rgba(var(--bg-rgb),0.35);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__gone-label {
+  color:var(--muted);
+  text-decoration:line-through;
+  opacity:0.75;
+  white-space:nowrap;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__undo {
+  pointer-events:auto;
+  cursor:pointer;
+  border:0;
+  padding:0 4px;
+  margin-left:1px;
+  background:rgba(var(--mint-rgb),0.16);
+  color:rgb(var(--mint-rgb));
+  font:inherit;
+  font-size:0.85rem;
+  line-height:1.4;
+  border-radius:4px;
+  transition:background 0.15s,color 0.15s;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__undo:hover {
+  background:rgba(var(--mint-rgb),0.3);
+  color:var(--text);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__undo:focus-visible {
+  outline:2px solid rgba(var(--mint-rgb),0.6);
+  outline-offset:1px;
+}
+
+@media (max-width:760px) {
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__label {
+  display:inline-flex;
+  align-items:baseline;
+  max-width:11ch;
+}
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__text,
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__gone-label {
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  min-width:0;
+}
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__gone-label {
+  max-width:11ch;
+}
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__badge {
+  flex:0 0 auto;
+  margin-left:0.5ch;
+}
+}
+
+@media (pointer:coarse) {
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend {
+  font-size:0.74rem;
+}
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__rm {
+  min-width:28px;
+  min-height:28px;
+  padding:4px 8px;
+  opacity:0.8;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__label {
+  padding:4px 2px;
+}
+:where(.chart-api-host,.chart-api-grid) .chart-ind-legend__undo {
+  min-width:28px;
+  min-height:28px;
+  padding:4px 8px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend {
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:4px;
+  flex-wrap:wrap;
+  pointer-events:none;
+  font-family:monospace;
+  font-size:0.66rem;
+  line-height:1.3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__chips {
+  display:flex;
+  flex-direction:row;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:4px;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__chip {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  width:fit-content;
+  padding:1px 4px 1px 6px;
+  border-radius:5px;
+  background:rgba(var(--bg-rgb),0.5);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__chip.is-hidden {
+  opacity:0.45;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__dot {
+  width:9px;
+  height:9px;
+  flex:0 0 auto;
+  border-radius:50%;
+  background:var(--muted);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__name {
+  color:var(--text);
+  white-space:nowrap;
+  font-weight:600;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__pct {
+  color:var(--muted);
+  white-space:nowrap;
+  min-width:3.5ch;
+  text-align:right;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__pct.up {
+  color:#1FB68D;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__pct.dn {
+  color:#DB4B68;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__eye,
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__rm {
+  pointer-events:auto;
+  cursor:pointer;
+  border:0;
+  background:none;
+  padding:0 1px;
+  margin:0;
+  color:var(--muted);
+  line-height:1;
+  opacity:0.6;
+  transition:color 0.15s,opacity 0.15s;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__eye {
+  font-size:0.7rem;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__rm {
+  font-size:0.9rem;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__eye:hover,
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__rm:hover {
+  color:var(--text);
+  opacity:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__eye:focus-visible,
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__rm:focus-visible {
+  color:var(--text);
+  opacity:1;
+  outline:2px solid rgba(var(--mint-rgb),0.6);
+  outline-offset:1px;
+  border-radius:3px;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__addcombo {
+  position:relative;
+  pointer-events:auto;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__add {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:auto;
+  cursor:pointer;
+  width:18px;
+  height:18px;
+  padding:0;
+  border:0;
+  border-radius:5px;
+  background:rgba(var(--bg-rgb),0.5);
+  color:var(--muted);
+  font-size:0.95rem;
+  line-height:1;
+  transition:color 0.15s,background 0.15s;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__add .combo__label {
+  display:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__add:hover:not(:disabled) {
+  color:var(--text);
+  background:rgba(var(--bg-rgb),0.7);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__add:focus-visible {
+  color:var(--text);
+  outline:2px solid rgba(var(--mint-rgb),0.6);
+  outline-offset:1px;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__add:disabled {
+  opacity:0.4;
+  cursor:default;
+  pointer-events:none;
+}
+
+@media (pointer:coarse) {
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend {
+  font-size:0.74rem;
+}
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__eye,
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__rm {
+  min-width:28px;
+  min-height:28px;
+  padding:4px 6px;
+  opacity:0.85;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+:where(.chart-api-host,.chart-api-grid) .chart-cmp-legend__add {
+  width:28px;
+  height:28px;
+}
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup {
+  position:fixed;
+  display:none;
+  z-index:10000;
+  min-width:286px;
+  padding:14px 16px 16px;
+  background:linear-gradient(180deg,rgba(30,46,52,0.88),rgba(18,30,36,0.86));
+  border:1px solid rgba(var(--mint-rgb),0.32);
+  border-radius:10px;
+  box-shadow:0 22px 56px rgba(0,0,0,0.62),0 4px 14px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.07);
+  color:rgba(var(--text-rgb),0.92);
+  font-family:system-uisans-serif;
+  font-size:12px;
+  user-select:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .macd-zero {
+  stroke:rgba(var(--text-rgb),0.25);
+  stroke-width:1;
+  stroke-dasharray:4 4;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .macd-label {
+  font-family:monospace;
+  font-size:9px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  fill:rgba(var(--text-rgb),0.45);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .macd-hist {
+  stroke:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .macd-hist.up-bright {
+  fill:var(--macd-hist-pos-bright, rgba(var(--mint-rgb), 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .macd-hist.up-dark {
+  fill:var(--macd-hist-pos-dark, rgba(var(--mint-rgb), 0.42));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .macd-hist.dn-bright {
+  fill:var(--macd-hist-neg-bright, rgba(var(--ruby-rgb), 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .macd-hist.dn-dark {
+  fill:var(--macd-hist-neg-dark, rgba(var(--ruby-rgb), 0.42));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ao-hist {
+  stroke:none;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ao-hist.up-bright {
+  fill:var(--ao-hist-pos-bright, rgba(var(--mint-rgb), 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ao-hist.dn-bright {
+  fill:var(--ao-hist-neg-bright, rgba(var(--ruby-rgb), 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .macd-line {
+  fill:none;
+  stroke:var(--macd-line-color, rgb(50, 110, 230));
+  stroke-width:1.0;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .macd-signal {
+  fill:none;
+  stroke:var(--macd-signal-color, rgb(255, 125, 50));
+  stroke-width:1.0;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg.macd-hide-lines .macd-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg.macd-hide-lines .macd-line-fire,
+:where(.chart-api-host,.chart-api-grid) .chart-svg.macd-hide-lines .macd-signal,
+:where(.chart-api-host,.chart-api-grid) .chart-svg.macd-hide-lines .macd-signal-fire {
+  display:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg.macd-hide-histogram .macd-hist,
+:where(.chart-api-host,.chart-api-grid) .chart-svg.macd-hide-histogram .macd-hist-fire {
+  display:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .macd-label {
+  pointer-events:bounding-box;
+  cursor:pointer;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .macd-label:hover {
+  fill:rgba(var(--mint-rgb),0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .macd-hist,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .macd-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .macd-signal,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .macd-zero {
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vol {
+  stroke:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vol.up {
+  fill:var(--vol-up-color, rgba(var(--mint-rgb), 0.22));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vol.down {
+  fill:var(--vol-down-color, rgba(var(--ruby-rgb), 0.22));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema {
+  fill:none;
+  stroke-width:1.0;
+  vector-effect:non-scaling-stroke;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema20 {
+  stroke:var(--ema1-color, rgb(245, 215, 90));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema50 {
+  stroke:var(--ema2-color, rgb(225, 130, 195));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema100 {
+  stroke:var(--ema3-color, rgb(170, 145, 225));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema200 {
+  stroke:var(--ema4-color, rgb(220, 220, 240));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-line {
+  stroke:var(--ind-color, rgba(245, 215, 90, 0.92));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg.ema-hide-1 .ema20,
+:where(.chart-api-host,.chart-api-grid) .chart-svg.ema-hide-1 .ema-fire.ema20,
+:where(.chart-api-host,.chart-api-grid) .chart-svg.ema-hide-1 .ema-flame.ema20,
+:where(.chart-api-host,.chart-api-grid) .chart-svg.ema-hide-1 .ema-label.ema20 {
+  display:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg.ema-hide-2 .ema50,
+:where(.chart-api-host,.chart-api-grid) .chart-svg.ema-hide-2 .ema-fire.ema50,
+:where(.chart-api-host,.chart-api-grid) .chart-svg.ema-hide-2 .ema-flame.ema50,
+:where(.chart-api-host,.chart-api-grid) .chart-svg.ema-hide-2 .ema-label.ema50 {
+  display:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg.ema-hide-3 .ema100,
+:where(.chart-api-host,.chart-api-grid) .chart-svg.ema-hide-3 .ema-fire.ema100,
+:where(.chart-api-host,.chart-api-grid) .chart-svg.ema-hide-3 .ema-flame.ema100,
+:where(.chart-api-host,.chart-api-grid) .chart-svg.ema-hide-3 .ema-label.ema100 {
+  display:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg.ema-hide-4 .ema200,
+:where(.chart-api-host,.chart-api-grid) .chart-svg.ema-hide-4 .ema-fire.ema200,
+:where(.chart-api-host,.chart-api-grid) .chart-svg.ema-hide-4 .ema-flame.ema200,
+:where(.chart-api-host,.chart-api-grid) .chart-svg.ema-hide-4 .ema-label.ema200 {
+  display:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-fire {
+  fill:none;
+  opacity:0;
+  pointer-events:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width:7.2;
+  vector-effect:non-scaling-stroke;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-flame {
+  fill:none;
+  opacity:0;
+  pointer-events:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-fire.ema20 {
+  color:rgb(245,215,90);
+  stroke:rgba(255,205,75,0.78);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-fire.ema50 {
+  color:rgb(225,130,195);
+  stroke:rgba(255,150,205,0.70);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-fire.ema100 {
+  color:rgb(170,145,225);
+  stroke:rgba(195,165,255,0.64);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-fire.ema200 {
+  color:rgb(220,220,240);
+  stroke:rgba(255,230,185,0.58);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-flame.aura {
+  stroke-width:12;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-flame.core {
+  stroke-width:3.8;
+  filter:drop-shadow(0 0 7px currentColor);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-flame.ema20.aura {
+  color:rgb(255,205,75);
+  stroke:rgba(255,180,55,0.62);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-flame.ema50.aura {
+  color:rgb(255,150,205);
+  stroke:rgba(255,135,190,0.54);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-flame.ema100.aura {
+  color:rgb(195,165,255);
+  stroke:rgba(190,155,255,0.48);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-flame.ema200.aura {
+  color:rgb(255,230,185);
+  stroke:rgba(255,225,170,0.44);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-flame.core {
+  stroke:rgba(255,248,205,0.98);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-label {
+  font-family:monospace;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:0.04em;
+  paint-order:stroke fill;
+  stroke:rgb(var(--bg-rgb));
+  stroke-width:3;
+  stroke-linejoin:round;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-label.ema20 {
+  fill:rgb(245,215,90);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-label.ema50 {
+  fill:rgb(225,130,195);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-label.ema100 {
+  fill:rgb(170,145,225);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-label.ema200 {
+  fill:rgb(220,220,240);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .sma {
+  stroke:var(--ind-color, rgba(235, 115, 120, 0.92));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .wma {
+  stroke:var(--ind-color, rgba(190, 225, 95, 0.92));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .smma {
+  stroke:var(--ind-color, rgba(238, 145, 190, 0.92));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .dema {
+  stroke:var(--ind-color, rgba(120, 170, 255, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .tema {
+  stroke:var(--ind-color, rgba(165, 110, 215, 0.92));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .hma {
+  stroke:var(--ind-color, rgba(6, 214, 160, 0.92));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .alma {
+  stroke:var(--ind-color, rgba(233, 196, 106, 0.92));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .lsma {
+  stroke:var(--ind-color, rgba(148, 210, 189, 0.92));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .kama {
+  stroke:var(--ind-color, rgba(247, 37, 133, 0.88));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .mcginley {
+  stroke:var(--ind-color, rgba(163, 177, 138, 0.92));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .hammingma {
+  stroke:var(--ind-color, rgba(255, 183, 100, 0.92));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .gmma-short {
+  stroke:rgba(87,204,153,0.55);
+  stroke-width:1.1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .gmma-long {
+  stroke:rgba(231,111,81,0.55);
+  stroke-width:1.5;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .machannel {
+  stroke:rgba(142,202,230,0.70);
+  stroke-width:1.1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .triple-fast {
+  stroke:rgba(128,255,219,0.92);
+  stroke-width:1.2;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .triple-mid {
+  stroke:rgba(245,225,80,0.92);
+  stroke-width:1.4;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .triple-slow {
+  stroke:rgba(251,86,7,0.92);
+  stroke-width:1.6;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-label.sma {
+  fill:rgb(235,115,120);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-label.wma {
+  fill:rgb(190,225,95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-label.smma {
+  fill:rgb(238,145,190);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-label.dema {
+  fill:rgb(120,170,255);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-label.tema {
+  fill:rgb(165,110,215);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-label.hma {
+  fill:rgb(6,214,160);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-label.alma {
+  fill:rgb(233,196,106);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-label.lsma {
+  fill:rgb(148,210,189);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-label.kama {
+  fill:rgb(247,37,133);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-label.mcginley {
+  fill:rgb(163,177,138);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ema-label.hammingma {
+  fill:rgb(255,183,100);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .rsi-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .stoch-k,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .stoch-d,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .stochrsi-k,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .stochrsi-d,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .mfi-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .willr-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .chop-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .aroon-up,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .aroon-down,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .uo-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .crsi-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .cci-line {
+  fill:none;
+  stroke-width:1.4;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .stoch-d,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .stochrsi-d {
+  stroke-width:1.2;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .rsi-line {
+  stroke:var(--ind-color, rgba(149, 117, 205, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .stoch-k {
+  stroke:rgba(50,110,230,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .stoch-d {
+  stroke:rgba(255,125,50,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .stochrsi-k {
+  stroke:rgba(76,201,240,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .stochrsi-d {
+  stroke:rgba(255,125,50,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .mfi-line {
+  stroke:var(--ind-color, rgba(76, 209, 160, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .willr-line {
+  stroke:var(--ind-color, rgba(244, 162, 97, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .chop-line {
+  stroke:var(--ind-color, rgba(233, 196, 106, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .aroon-up {
+  stroke:rgba(76,209,160,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .aroon-down {
+  stroke:rgba(232,77,106,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .uo-line {
+  stroke:var(--ind-color, rgba(255, 183, 3, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .crsi-line {
+  stroke:var(--ind-color, rgba(247, 37, 133, 0.9));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .cci-line {
+  stroke:var(--ind-color, rgba(76, 201, 240, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .roc-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .momentum-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .trix-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .dpo-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .kst-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .kst-signal,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .tsi-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .tsi-signal,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .eom-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .kvo-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .kvo-signal,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .fisher-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .fisher-trigger,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .coppock-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .cmo-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .atr-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .obv-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .kdj-k,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .kdj-d,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .kdj-j {
+  fill:none;
+  stroke-width:1.4;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .kdj-k {
+  stroke:rgba(245,215,90,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .kdj-d {
+  stroke:rgba(76,201,240,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .kdj-j {
+  stroke:rgba(247,37,133,0.92);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .kst-signal,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .tsi-signal,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .kvo-signal,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .fisher-trigger {
+  stroke-width:1.2;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .roc-line {
+  stroke:var(--ind-color, rgba(76, 201, 240, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .momentum-line {
+  stroke:var(--ind-color, rgba(128, 237, 153, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .trix-line {
+  stroke:var(--ind-color, rgba(199, 125, 255, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .dpo-line {
+  stroke:var(--ind-color, rgba(244, 162, 97, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .kst-line {
+  stroke:rgba(50,110,230,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .kst-signal {
+  stroke:rgba(255,125,50,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .tsi-line {
+  stroke:rgba(6,214,160,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .eom-line {
+  stroke:var(--ind-color, rgba(148, 210, 189, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .kvo-line {
+  stroke:rgba(247,37,133,0.9);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .fisher-line {
+  stroke:rgba(255,183,3,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .coppock-line {
+  stroke:var(--ind-color, rgba(233, 196, 106, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .cmo-line {
+  stroke:var(--ind-color, rgba(239, 99, 81, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .atr-line {
+  stroke:var(--ind-color, rgba(163, 177, 138, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .obv-line {
+  stroke:var(--ind-color, rgba(76, 209, 160, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .tsi-signal {
+  stroke:rgba(255,125,50,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .kvo-signal {
+  stroke:rgba(255,183,3,0.92);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .fisher-trigger {
+  stroke:rgba(255,125,50,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .boll-band {
+  stroke:rgba(76,201,240,0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .boll-mid {
+  stroke:rgba(76,201,240,0.40);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .kelt-band {
+  stroke:rgba(199,125,255,0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .kelt-mid {
+  stroke:rgba(199,125,255,0.40);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .donch-band {
+  stroke:rgba(255,183,3,0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .donch-mid {
+  stroke:rgba(255,183,3,0.40);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .env-band {
+  stroke:rgba(128,237,153,0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .env-mid {
+  stroke:rgba(128,237,153,0.40);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .seb-band {
+  stroke:rgba(244,162,97,0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .seb-mid {
+  stroke:rgba(244,162,97,0.40);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .w52-high {
+  stroke:rgba(76,209,160,0.9);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .w52-low {
+  stroke:rgba(232,77,106,0.9);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .cks-short {
+  stroke:rgba(232,77,106,0.9);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .cks-long {
+  stroke:rgba(76,209,160,0.9);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .boll-fill,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .kelt-fill,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .donch-fill,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .env-fill,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .seb-fill {
+  stroke:none;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .boll-fill {
+  fill:rgba(76,201,240,0.07);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .kelt-fill {
+  fill:rgba(199,125,255,0.06);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .donch-fill {
+  fill:rgba(255,183,3,0.05);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .env-fill {
+  fill:rgba(128,237,153,0.06);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .seb-fill {
+  fill:rgba(244,162,97,0.06);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .supertrend-up {
+  stroke:rgba(76,209,160,0.95);
+  stroke-width:1.6;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .supertrend-down {
+  stroke:rgba(232,77,106,0.95);
+  stroke-width:1.6;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .sar-dots {
+  fill:rgba(220,220,240,0.9);
+  stroke:none;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .fractal-up {
+  fill:rgba(232,77,106,0.92);
+  stroke:none;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .fractal-down {
+  fill:rgba(76,209,160,0.92);
+  stroke:none;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vwap-line {
+  stroke:var(--ind-color, rgba(120, 220, 200, 0.95));
+  stroke-width:1.6;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .chop-ribbon {
+  stroke:none;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .chop-ribbon.z0 {
+  fill:rgba(38,198,218,0.92);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .chop-ribbon.z1 {
+  fill:rgba(67,160,71,0.92);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .chop-ribbon.z2 {
+  fill:rgba(102,187,106,0.90);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .chop-ribbon.z3 {
+  fill:rgba(174,213,129,0.88);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .chop-ribbon.z4 {
+  fill:rgba(255,213,79,0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .chop-ribbon.z5 {
+  fill:rgba(255,183,77,0.88);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .chop-ribbon.z6 {
+  fill:rgba(251,140,0,0.90);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .chop-ribbon.z7 {
+  fill:rgba(229,57,53,0.92);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .chop-ribbon.z8 {
+  fill:rgba(183,28,28,0.92);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ichi-tenkan {
+  stroke:rgba(50,110,230,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ichi-kijun {
+  stroke:rgba(229,57,53,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ichi-senkou-a {
+  stroke:rgba(76,209,160,0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ichi-senkou-b {
+  stroke:rgba(232,77,106,0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ichi-chikou {
+  stroke:rgba(170,120,230,0.92);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ichi-cloud-up {
+  fill:rgba(76,209,160,0.10);
+  stroke:none;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ichi-cloud-down {
+  fill:rgba(232,77,106,0.10);
+  stroke:none;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .pivot-p {
+  stroke:rgba(225,225,245,0.92);
+  stroke-width:1.3;
+  stroke-dasharray:5 4;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .pivot-r {
+  stroke:rgba(236,92,120,0.88);
+  stroke-width:1.1;
+  stroke-dasharray:5 4;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .pivot-s {
+  stroke:rgba(86,219,170,0.88);
+  stroke-width:1.1;
+  stroke-dasharray:5 4;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .pivot-label {
+  font-family:monospace;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:0.02em;
+  paint-order:stroke fill;
+  stroke:rgb(var(--bg-rgb));
+  stroke-width:3;
+  stroke-linejoin:round;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .pivot-label.pivot-p {
+  fill:rgb(230,230,248);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .pivot-label.pivot-r {
+  fill:rgb(236,92,120);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .pivot-label.pivot-s {
+  fill:rgb(86,219,170);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .adx-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .adx-pdi,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .adx-mdi,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vortex-plus,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vortex-minus,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .smi-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .smi-signal,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .rvi-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .rvi-signal,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .po-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .bop-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .lrs-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .cvol-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .mass-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .hv-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .pctb-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .bbw-line {
+  fill:none;
+  stroke-width:1.4;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .smi-signal,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .rvi-signal {
+  stroke-width:1.2;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .adx-line {
+  stroke:var(--ind-color, rgba(245, 215, 90, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .adx-pdi {
+  stroke:rgba(76,209,160,0.9);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .adx-mdi {
+  stroke:rgba(232,77,106,0.9);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vortex-plus {
+  stroke:rgba(76,209,160,0.92);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vortex-minus {
+  stroke:rgba(232,77,106,0.92);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .smi-line {
+  stroke:rgba(50,110,230,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .smi-signal {
+  stroke:rgba(255,125,50,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .rvi-line {
+  stroke:rgba(6,214,160,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .rvi-signal {
+  stroke:rgba(255,125,50,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .po-line {
+  stroke:var(--ind-color, rgba(199, 125, 255, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .bop-line {
+  stroke:var(--ind-color, rgba(244, 162, 97, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .lrs-line {
+  stroke:var(--ind-color, rgba(76, 201, 240, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .cvol-line {
+  stroke:var(--ind-color, rgba(148, 210, 189, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .mass-line {
+  stroke:var(--ind-color, rgba(255, 183, 3, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .hv-line {
+  stroke:var(--ind-color, rgba(239, 99, 81, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .pctb-line {
+  stroke:var(--ind-color, rgba(76, 201, 240, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .bbw-line {
+  stroke:var(--ind-color, rgba(199, 125, 255, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ac-hist {
+  stroke:none;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ac-hist.up-bright {
+  fill:var(--ac-hist-pos-bright, rgba(var(--mint-rgb), 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ac-hist.dn-bright {
+  fill:var(--ac-hist-neg-bright, rgba(var(--ruby-rgb), 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ad-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .cmf-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .chosc-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .pvt-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vo-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .efi-line,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .asi-line {
+  fill:none;
+  stroke-width:1.4;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .ad-line {
+  stroke:var(--ind-color, rgba(76, 209, 160, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .cmf-line {
+  stroke:var(--ind-color, rgba(76, 201, 240, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .chosc-line {
+  stroke:var(--ind-color, rgba(199, 125, 255, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .pvt-line {
+  stroke:var(--ind-color, rgba(148, 210, 189, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vo-line {
+  stroke:var(--ind-color, rgba(255, 183, 3, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .efi-line {
+  stroke:var(--ind-color, rgba(247, 37, 133, 0.92));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .asi-line {
+  stroke:var(--ind-color, rgba(245, 215, 90, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .netvol-hist {
+  stroke:none;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .netvol-hist.up-bright {
+  fill:var(--netvol-pos-bright, rgba(var(--mint-rgb), 0.92));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .netvol-hist.up-dark {
+  fill:var(--netvol-pos-dark, rgba(var(--mint-rgb), 0.45));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .netvol-hist.dn-bright {
+  fill:var(--netvol-neg-bright, rgba(var(--ruby-rgb), 0.92));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .netvol-hist.dn-dark {
+  fill:var(--netvol-neg-dark, rgba(var(--ruby-rgb), 0.45));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vwma {
+  stroke:var(--ind-color, rgba(120, 200, 255, 0.95));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .alligator-jaw {
+  stroke:rgba(50,110,230,0.9);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .alligator-teeth {
+  stroke:rgba(232,77,106,0.9);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .alligator-lips {
+  stroke:rgba(76,209,160,0.9);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .zigzag-line {
+  stroke:var(--ind-color, rgba(255, 145, 77, 0.92));
+  stroke-width:1.4;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vp-bar,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vp-va,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vp-poc,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vp-up,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vp-dn {
+  stroke:none;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vp-bar {
+  fill:rgba(118,169,169,0.16);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vp-va {
+  fill:rgba(118,169,169,0.34);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vp-poc {
+  fill:rgba(255,183,3,0.55);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vp-up {
+  fill:rgba(var(--mint-rgb),0.30);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vp-dn {
+  fill:rgba(var(--ruby-rgb),0.30);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vp-poc-line {
+  stroke:rgba(255,183,3,0.6);
+  stroke-width:1;
+  stroke-dasharray:4 4;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vp-va-line {
+  stroke:rgba(118,169,169,0.5);
+  stroke-width:1;
+  stroke-dasharray:2 3;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vp-tag {
+  fill:rgba(210,224,224,0.85);
+  font:9pxmonospaceui-monospace,monospace;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .pane-zero {
+  stroke:rgba(var(--text-rgb),0.25);
+  stroke-width:1;
+  stroke-dasharray:4 4;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .pane-band {
+  stroke:rgba(var(--text-rgb),0.2);
+  stroke-width:1;
+  stroke-dasharray:4 4;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .pane-label {
+  font-family:monospace;
+  font-size:9px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  fill:rgba(var(--text-rgb),0.45);
+  pointer-events:bounding-box;
+  cursor:pointer;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .pane-label:hover {
+  fill:rgba(var(--mint-rgb),0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .pane-ref-label {
+  font-family:monospace;
+  font-size:8px;
+  fill:rgba(var(--text-rgb),0.4);
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .ind-picker__row.is-disabled {
+  opacity:0.38;
+  cursor:not-allowed;
+}
+
+:where(.chart-api-host,.chart-api-grid) .ind-picker__row.is-disabled:hover {
+  background:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .ind-picker__row.is-active .ind-picker__check {
+  opacity:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .ind-picker__row.is-active .ind-picker__label {
+  color:rgb(var(--mint-rgb));
+}
+
+:where(.chart-api-host,.chart-api-grid) .tpal .ind-picker__row.is-active .tpal__ic {
+  color:rgb(var(--mint-rgb));
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup {
+  position:fixed;
+  display:none;
+  z-index:10000;
+  min-width:286px;
+  padding:14px 16px 16px;
+  background:linear-gradient(180deg,rgba(30,46,52,0.88),rgba(18,30,36,0.86));
+  border:1px solid rgba(var(--mint-rgb),0.32);
+  border-radius:10px;
+  box-shadow:0 22px 56px rgba(0,0,0,0.62),0 4px 14px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.07);
+  color:rgba(var(--text-rgb),0.92);
+  font-family:system-uisans-serif;
+  font-size:12px;
+  user-select:none;
+}
+
+@supports (backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px)) {
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup {
+  background:var(--ui-glass-bg);
+  backdrop-filter:var(--ui-glass-blur);
+  -webkit-backdrop-filter:var(--ui-glass-blur);
+}
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup:focus {
+  outline:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .ind-param-popup {
+  min-width:232px;
+}
+
+:where(.chart-api-host,.chart-api-grid) .ind-param-popup .ipp-empty {
+  opacity:0.6;
+  font-size:12px;
+  padding:2px 2px 6px;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-family:monospace;
+  font-size:9.5px;
+  font-weight:600;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:rgba(var(--mint-rgb),0.82);
+  padding-bottom:10px;
+  margin-bottom:12px;
+  border-bottom:1px solid rgba(var(--mint-rgb),0.12);
+  cursor:grab;
+  touch-action:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup.msp-dragging .msp-header,
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup.msp-dragging .msp-header * {
+  cursor:grabbing;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-header .msp-close {
+  cursor:pointer;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-close {
+  background:rgba(var(--text-rgb),0.04);
+  border:1px solid rgba(var(--text-rgb),0.10);
+  border-radius:5px;
+  color:rgba(var(--text-rgb),0.55);
+  cursor:pointer;
+  font-size:13px;
+  line-height:1;
+  padding:3px 8px 4px;
+  transition:color 0.18s ease,border-color 0.18s ease,background 0.18s ease;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-close:hover {
+  color:rgb(var(--mint-rgb));
+  border-color:rgba(var(--mint-rgb),0.42);
+  background:rgba(var(--mint-rgb),0.10);
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .isp-tabs {
+  display:flex;
+  gap:0;
+  margin-bottom:14px;
+  border-bottom:1px solid rgba(var(--text-rgb),0.10);
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .isp-tab {
+  flex:1;
+  background:transparent;
+  border:none;
+  padding:8px 0 9px;
+  font-family:monospace;
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:rgba(var(--text-rgb),0.42);
+  cursor:pointer;
+  position:relative;
+  transition:color 0.15s ease;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .isp-tab:hover {
+  color:rgba(var(--text-rgb),0.78);
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .isp-tab[aria-selected="true"] {
+  color:rgb(var(--mint-rgb));
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .isp-tab[aria-selected="true"]::after {
+  content:"";
+  position:absolute;
+  bottom:-1px;
+  left:0;
+  right:0;
+  height:2px;
+  background:rgb(var(--mint-rgb));
+  border-radius:1px 1px 0 0;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .isp-tab:focus-visible {
+  outline:2px solid rgba(var(--mint-rgb),0.55);
+  outline-offset:-2px;
+  border-radius:var(--radius-sm);
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .isp-pane[hidden] {
+  display:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .isp-master-toggle-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:0 0 14px 0;
+  padding:0 0 12px 0;
+  border-bottom:1px solid rgba(var(--text-rgb),0.08);
+  min-height:16px;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .isp-master-toggle-row .msp-label {
+  color:rgba(var(--text-rgb),0.85);
+  font-size:10px;
+  letter-spacing:0.10em;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-section {
+  margin-bottom:14px;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-section:last-of-type {
+  margin-bottom:0;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+  min-height:16px;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-label {
+  font-family:monospace;
+  font-size:9px;
+  letter-spacing:0.11em;
+  text-transform:uppercase;
+  color:rgba(var(--mint-rgb),0.62);
+  font-weight:500;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-switch {
+  position:relative;
+  display:inline-block;
+  width:28px;
+  height:16px;
+  flex-shrink:0;
+  cursor:pointer;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-switch input {
+  position:absolute;
+  top:-14px;
+  right:-8px;
+  bottom:-14px;
+  left:-8px;
+  opacity:0;
+  margin:0;
+  cursor:pointer;
+  z-index:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-switch-track {
+  position:absolute;
+  inset:0;
+  background:rgba(var(--text-rgb),0.16);
+  border-radius:16px;
+  transition:background 0.18s ease;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-switch-track::before {
+  content:"";
+  position:absolute;
+  top:2px;
+  left:2px;
+  width:12px;
+  height:12px;
+  background:rgba(var(--text-rgb),0.82);
+  border-radius:50%;
+  transition:transform 0.2s cubic-bezier(.42,.0,.34,1.16),background 0.18s ease;
+  box-shadow:0 1px 2px rgba(0,0,0,0.3);
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-switch input:checked+.msp-switch-track {
+  background:rgba(var(--mint-rgb),0.6);
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-switch input:checked+.msp-switch-track::before {
+  transform:translateX(12px);
+  background:rgb(var(--mint-rgb));
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-switch:hover .msp-switch-track {
+  background:rgba(var(--text-rgb),0.26);
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-switch:hover input:checked+.msp-switch-track {
+  background:rgba(var(--mint-rgb),0.7);
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-switch input:focus-visible+.msp-switch-track {
+  box-shadow:0 0 0 3px rgba(var(--mint-rgb),0.32);
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-select {
+  background:rgba(var(--text-rgb),0.05);
+  border:1px solid rgba(var(--text-rgb),0.16);
+  border-radius:5px;
+  color:rgba(var(--text-rgb),0.94);
+  padding:5px 8px;
+  font-family:monospace;
+  font-size:12px;
+  font-weight:500;
+  cursor:pointer;
+  outline:none;
+  transition:border-color 0.15s ease,background 0.15s ease;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-select:hover {
+  border-color:rgba(var(--mint-rgb),0.42);
+  background:rgba(var(--mint-rgb),0.04);
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-select:focus-visible {
+  border-color:rgba(var(--mint-rgb),0.62);
+  box-shadow:0 0 0 3px rgba(var(--mint-rgb),0.20);
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-select option {
+  color:#14181c;
+  background:#fff;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-periods-row {
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:8px;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-num {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:4px;
+  cursor:pointer;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-num input[type="number"] {
+  width:100%;
+  text-align:center;
+  background:rgba(var(--text-rgb),0.05);
+  border:1px solid rgba(var(--text-rgb),0.16);
+  border-radius:5px;
+  color:rgba(var(--text-rgb),0.94);
+  padding:6px 4px;
+  font-family:monospace;
+  font-size:13px;
+  font-variant-numeric:tabular-nums;
+  font-weight:500;
+  outline:none;
+  -moz-appearance:textfield;
+  appearance:textfield;
+  transition:border-color 0.15s ease,background 0.15s ease;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-num input[type="number"]::-webkit-inner-spin-button,
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-num input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance:none;
+  margin:0;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-num input[type="number"]:hover {
+  border-color:rgba(var(--mint-rgb),0.42);
+  background:rgba(var(--mint-rgb),0.04);
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-num input[type="number"]:focus {
+  border-color:rgba(var(--mint-rgb),0.62);
+  background:rgba(var(--mint-rgb),0.08);
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-num>span {
+  font-family:monospace;
+  font-size:8.5px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:rgba(var(--mint-rgb),0.55);
+  text-align:center;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-color-row {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-color-item {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  font-size:11.5px;
+  color:rgba(var(--text-rgb),0.88);
+  padding:4px 6px 4px 4px;
+  border-radius:5px;
+  transition:background 0.15s ease,color 0.15s ease;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-color-item:hover {
+  background:rgba(var(--mint-rgb),0.06);
+  color:rgb(var(--mint-rgb));
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup input[type="color"] {
+  width:26px;
+  height:22px;
+  padding:0;
+  border:1px solid rgba(var(--text-rgb),0.20);
+  border-radius:var(--radius-sm);
+  background:transparent;
+  cursor:pointer;
+  flex-shrink:0;
+  transition:border-color 0.15s ease,transform 0.15s ease,box-shadow 0.15s ease;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup input[type="color"]:hover {
+  border-color:rgba(var(--mint-rgb),0.62);
+  transform:scale(1.06);
+  box-shadow:0 0 0 3px rgba(var(--mint-rgb),0.10);
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup input[type="color"]:focus-visible {
+  outline:2px solid rgb(var(--mint-rgb));
+  outline-offset:1px;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-section--lines:has(.msp-show-lines:not(:checked)) .msp-color-row,
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-section--hist:has(.msp-show-hist:not(:checked)) .msp-color-row {
+  opacity:0.4;
+  pointer-events:none;
+  transition:opacity 0.2s ease;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .isp-ema-list {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .isp-ema-row {
+  padding-bottom:6px;
+  border-bottom:1px solid rgba(var(--text-rgb),0.06);
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .isp-ema-row:last-of-type {
+  border-bottom:none;
+  padding-bottom:0;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .isp-ema-row .msp-section-head {
+  margin-bottom:6px;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .isp-ema-row .msp-color-row {
+  grid-template-columns:1fr;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .isp-ema-row:has(.isp-ema-show:not(:checked)) .msp-color-row {
+  opacity:0.4;
+  pointer-events:none;
+  transition:opacity 0.2s ease;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .isp-vol-opacity {
+  -webkit-appearance:none;
+  appearance:none;
+  width:100%;
+  height:4px;
+  background:rgba(var(--text-rgb),0.14);
+  border-radius:2px;
+  outline:none;
+  cursor:pointer;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .isp-vol-opacity::-webkit-slider-thumb {
+  -webkit-appearance:none;
+  appearance:none;
+  width:14px;
+  height:14px;
+  background:rgb(var(--mint-rgb));
+  border-radius:50%;
+  border:2px solid rgba(0,0,0,0.4);
+  cursor:pointer;
+  transition:transform 0.15s ease,box-shadow 0.15s ease;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .isp-vol-opacity::-webkit-slider-thumb:hover {
+  transform:scale(1.18);
+  box-shadow:0 0 0 4px rgba(var(--mint-rgb),0.18);
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .isp-vol-opacity::-moz-range-thumb {
+  width:14px;
+  height:14px;
+  background:rgb(var(--mint-rgb));
+  border-radius:50%;
+  border:2px solid rgba(0,0,0,0.4);
+  cursor:pointer;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .isp-vol-opacity-val {
+  font-family:monospace;
+  font-size:9px;
+  letter-spacing:0.08em;
+  color:rgba(var(--mint-rgb),0.78);
+  margin-left:6px;
+  font-variant-numeric:tabular-nums;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-reset-btn {
+  display:block;
+  margin:12px auto 0;
+  background:transparent;
+  border:none;
+  color:rgba(var(--text-rgb),0.42);
+  font-family:system-uisans-serif;
+  font-size:10.5px;
+  letter-spacing:0.04em;
+  cursor:pointer;
+  padding:5px 12px;
+  border-radius:var(--radius-sm);
+  transition:color 0.15s ease,background 0.15s ease;
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-reset-btn:hover {
+  color:rgb(var(--mint-rgb));
+  background:rgba(var(--mint-rgb),0.08);
+}
+
+:where(.chart-api-host,.chart-api-grid) .indicators-settings-popup .msp-reset-btn:focus-visible {
+  outline:2px solid rgb(var(--mint-rgb));
+  outline-offset:2px;
+  color:rgb(var(--mint-rgb));
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-overlay {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-line.erase-hover {
+  stroke:rgba(195,50,75,0.95);
+  stroke-width:3.0;
+  filter:drop-shadow(0 0 6px rgba(175,30,55,0.55));
+  cursor:inherit;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-line.erase-hover {
+  stroke:rgba(195,50,75,0.85)!important;
+  filter:drop-shadow(0 0 4px rgba(175,30,55,0.45));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-anchor-line.erase-hover {
+  stroke:rgba(195,50,75,0.95);
+  filter:drop-shadow(0 0 6px rgba(175,30,55,0.55));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-anchor.erase-hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-anchor.erase-hover {
+  fill:rgba(195,50,75,0.98);
+  stroke:rgba(80,10,20,0.85);
+  filter:drop-shadow(0 0 5px rgba(175,30,55,0.6));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-line {
+  stroke:var(--sky);
+  stroke-width:2.4;
+  stroke-linecap:round;
+  fill:none;
+  filter:drop-shadow(0 0 8px rgba(var(--sky-rgb),0.5));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-line.preview {
+  stroke-dasharray:6 4;
+  opacity:0.85;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-line.hline-preview {
+  stroke:rgba(var(--muted-rgb),0.55);
+  stroke-width:1.4;
+  stroke-dasharray:6 4;
+  filter:none;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-line-arrow {
+  fill:var(--sky);
+  stroke:none;
+  filter:drop-shadow(0 0 6px rgba(var(--sky-rgb),0.5));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-line-arrow.preview {
+  opacity:0.85;
+  filter:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-line-arrow.erase-hover {
+  fill:rgba(195,50,75,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .sentinel-chip-bg {
+  fill:rgba(var(--bg-rgb),0.88);
+  stroke:var(--line-2);
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .sentinel-chip-tx {
+  font:700 9pxmonospaceui-monospace,monospace;
+  letter-spacing:0.04em;
+  fill:var(--muted);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .sentinel-chip-bg.provisional {
+  stroke-dasharray:3 2;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .sentinel-chip-bg.sentinel-chip--cassé,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .sentinel-chip-bg.sentinel-chip--retiré {
+  stroke:rgba(var(--ruby-rgb),0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .sentinel-chip-tx.sentinel-chip--cassé {
+  fill:var(--ruby);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .sentinel-chip-tx.sentinel-chip--retiré {
+  fill:rgba(var(--ruby-rgb),0.55);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .sentinel-chip-bg.sentinel-chip--touché,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .sentinel-chip-bg.sentinel-chip--retesté {
+  stroke:rgba(var(--amber-rgb),0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .sentinel-chip-tx.sentinel-chip--touché,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .sentinel-chip-tx.sentinel-chip--retesté {
+  fill:var(--amber);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .sentinel-chip-bg.sentinel-chip--inversé {
+  stroke:rgba(var(--mint-rgb),0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .sentinel-chip-tx.sentinel-chip--inversé {
+  fill:var(--mint);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .sentinel-chip-bg.sentinel-chip--armé,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .sentinel-chip-bg.sentinel-chip--attente {
+  stroke:rgba(var(--sky-rgb),0.7);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .sentinel-chip-tx.sentinel-chip--armé,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .sentinel-chip-tx.sentinel-chip--attente {
+  fill:var(--sky);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .plan-chip-bg {
+  fill:rgba(var(--bg-rgb),0.88);
+  stroke:var(--line-2);
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .plan-chip-tx {
+  font:700 9pxmonospaceui-monospace,monospace;
+  letter-spacing:0.04em;
+  fill:var(--muted);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .plan-chip-bg.plan-chip--cible {
+  stroke:rgba(var(--mint-rgb),0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .plan-chip-tx.plan-chip--cible {
+  fill:var(--mint);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .plan-chip-bg.plan-chip--stop {
+  stroke:rgba(var(--ruby-rgb),0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .plan-chip-tx.plan-chip--stop {
+  fill:var(--ruby);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .plan-chip-bg.plan-chip--ambigu {
+  stroke:rgba(var(--amber-rgb),0.85);
+  stroke-dasharray:3 2;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .plan-chip-tx.plan-chip--ambigu {
+  fill:var(--amber);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .plan-chip-bg.plan-chip--armé,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .plan-chip-bg.plan-chip--déclenché {
+  stroke:rgba(var(--sky-rgb),0.7);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .plan-chip-tx.plan-chip--armé,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .plan-chip-tx.plan-chip--déclenché {
+  fill:var(--sky);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .plan-chip-bg.plan-chip--degenerate {
+  stroke:rgba(var(--ruby-rgb),0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .plan-chip-tx.plan-chip--degenerate {
+  fill:var(--ruby);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .convict-chip-bg {
+  fill:rgba(var(--bg-rgb),0.88);
+  stroke:var(--line-2);
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .convict-chip-tx {
+  font:700 9pxmonospaceui-monospace,monospace;
+  letter-spacing:0.04em;
+  fill:var(--muted);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .convict-chip-bg.convict-chip--hit {
+  stroke:rgba(var(--mint-rgb),0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .convict-chip-tx.convict-chip--hit {
+  fill:var(--mint);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .convict-chip-bg.convict-chip--miss {
+  stroke:rgba(var(--ruby-rgb),0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .convict-chip-tx.convict-chip--miss {
+  fill:var(--ruby);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .convict-chip-bg.convict-chip--undecided {
+  stroke:rgba(var(--amber-rgb),0.85);
+  stroke-dasharray:3 2;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .convict-chip-tx.convict-chip--undecided {
+  fill:var(--amber);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .convict-chip-bg.convict-chip--pending {
+  stroke:rgba(var(--sky-rgb),0.7);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .convict-chip-tx.convict-chip--pending {
+  fill:var(--sky);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-line.user-line--dim {
+  opacity:0.4;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-line.user-line--broken {
+  stroke:var(--amber);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .grade-pivot-mark {
+  fill:var(--mint);
+  stroke:rgb(var(--bg-rgb));
+  stroke-width:1.5;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .grade-chip-bg {
+  fill:rgba(var(--bg-rgb),0.88);
+  stroke:var(--line-2);
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .grade-chip-tx {
+  font:700 9pxmonospaceui-monospace,monospace;
+  letter-spacing:0.04em;
+  fill:var(--muted);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .grade-chip-bg.grade-chip--ride {
+  stroke:rgba(var(--mint-rgb),0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .grade-chip-tx.grade-chip--ride {
+  fill:var(--mint);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .grade-chip-bg.grade-chip--intacte {
+  stroke:rgba(var(--sky-rgb),0.7);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .grade-chip-tx.grade-chip--intacte {
+  fill:var(--sky);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .grade-chip-bg.grade-chip--percée {
+  stroke:rgba(var(--amber-rgb),0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .grade-chip-tx.grade-chip--percée {
+  fill:var(--amber);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .grade-chip-bg.provisional {
+  stroke-dasharray:3 2;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-vline {
+  stroke:var(--sky);
+  stroke-width:1.5;
+  fill:none;
+  filter:drop-shadow(0 0 6px rgba(var(--sky-rgb),0.4));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-vline.hover {
+  stroke-width:2.4;
+  cursor:move;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-vline.selected {
+  stroke:var(--amber);
+  stroke-width:2.4;
+  filter:drop-shadow(0 0 8px rgba(var(--amber-rgb),0.6));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-vline.erase-hover {
+  stroke:rgba(195,50,75,0.95);
+  stroke-width:2.6;
+  filter:drop-shadow(0 0 6px rgba(175,30,55,0.55));
+  cursor:inherit;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-line.hover {
+  stroke-width:3.2;
+  cursor:move;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-line.selected {
+  stroke:var(--amber);
+  stroke-width:3.2;
+  filter:drop-shadow(0 0 8px rgba(var(--amber-rgb),0.6));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-anchor.selected {
+  fill:var(--amber);
+  filter:drop-shadow(0 0 8px rgba(var(--amber-rgb),0.85));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-anchor-halo {
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-anchor {
+  fill:var(--sky);
+  stroke:rgb(var(--bg-rgb));
+  stroke-width:2;
+  filter:drop-shadow(0 0 6px rgba(var(--sky-rgb),0.6));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-anchor.snapped {
+  fill:var(--amber);
+  filter:drop-shadow(0 0 6px rgba(var(--amber-rgb),0.7));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-rect {
+  stroke:var(--sky);
+  stroke-width:1.8;
+  fill:rgba(var(--sky-rgb),0.06);
+  filter:drop-shadow(0 0 6px rgba(var(--sky-rgb),0.35));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-rect.preview {
+  stroke-dasharray:6 4;
+  fill:rgba(var(--sky-rgb),0.04);
+  opacity:0.85;
+  filter:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-rect.hover {
+  stroke-width:2.4;
+  cursor:move;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-rect.selected {
+  stroke:var(--amber);
+  stroke-width:2.4;
+  fill:rgba(var(--amber-rgb),0.06);
+  filter:drop-shadow(0 0 8px rgba(var(--amber-rgb),0.5));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-rect.erase-hover {
+  stroke:rgba(195,50,75,0.9);
+  fill:rgba(195,50,75,0.08);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .channel-edge {
+  stroke:var(--sky);
+  stroke-width:2.0;
+  stroke-linecap:round;
+  fill:none;
+  filter:drop-shadow(0 0 6px rgba(var(--sky-rgb),0.45));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .channel-edge.preview {
+  stroke-dasharray:6 4;
+  opacity:0.85;
+  filter:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .channel-edge.hover {
+  stroke-width:2.8;
+  cursor:move;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .channel-edge.erase-hover {
+  stroke:rgba(195,50,75,0.95);
+  stroke-width:2.8;
+  filter:drop-shadow(0 0 6px rgba(175,30,55,0.55));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .channel-fill {
+  fill:rgba(var(--sky-rgb),0.07);
+  stroke:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .channel-fill.preview {
+  fill:rgba(var(--sky-rgb),0.05);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .channel-fill.hover {
+  fill:rgba(var(--sky-rgb),0.11);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .channel-width-handle {
+  fill:var(--sky);
+  stroke:rgb(var(--bg-rgb));
+  stroke-width:2;
+  filter:drop-shadow(0 0 6px rgba(var(--sky-rgb),0.6));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pen {
+  stroke:var(--sky);
+  stroke-width:2.2;
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 0 6px rgba(var(--sky-rgb),0.4));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pen.preview {
+  opacity:0.85;
+  filter:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pen.hover {
+  stroke-width:3;
+  cursor:move;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pen.selected {
+  stroke:var(--amber);
+  stroke-width:3;
+  filter:drop-shadow(0 0 8px rgba(var(--amber-rgb),0.6));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pen.erase-hover {
+  stroke:rgba(195,50,75,0.95);
+  stroke-width:3;
+  filter:drop-shadow(0 0 6px rgba(175,30,55,0.55));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pen.user-pen--hl {
+  stroke:rgba(var(--amber-rgb),0.32);
+  stroke-width:11;
+  filter:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pen.user-pen--hl.preview {
+  opacity:0.9;
+  filter:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pen.user-pen--hl.hover {
+  stroke-width:13;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pen.user-pen--hl.selected {
+  stroke:rgba(var(--amber-rgb),0.5);
+  stroke-width:13;
+  filter:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pen.user-pen--hl.erase-hover {
+  stroke:rgba(195,50,75,0.4);
+  stroke-width:13;
+  filter:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pen.user-pen--hl.user-line--glow {
+  filter:drop-shadow(0 0 14px var(--user-line-glow-color, rgba(var(--amber-rgb), 0.7))) drop-shadow(0 0 5px var(--user-line-glow-color, rgba(var(--amber-rgb), 0.7)));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-poly {
+  stroke:var(--sky);
+  stroke-width:2.0;
+  fill:none;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+  filter:drop-shadow(0 0 6px rgba(var(--sky-rgb),0.4));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-poly.preview {
+  stroke-dasharray:6 4;
+  opacity:0.85;
+  filter:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-poly.hover {
+  stroke-width:2.8;
+  cursor:move;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-poly.selected {
+  stroke:var(--amber);
+  stroke-width:2.8;
+  filter:drop-shadow(0 0 8px rgba(var(--amber-rgb),0.6));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-poly.erase-hover {
+  stroke:rgba(195,50,75,0.95);
+  stroke-width:2.8;
+  filter:drop-shadow(0 0 6px rgba(175,30,55,0.55));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-marker {
+  fill:var(--sky);
+  stroke:var(--sky);
+  filter:drop-shadow(0 0 5px rgba(var(--sky-rgb),0.45));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-marker--plabel {
+  fill:rgba(var(--bg-rgb),0.85);
+  stroke:var(--sky);
+  stroke-width:1.2;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-marker-text {
+  fill:var(--sky);
+  font:700 10pxmonospaceui-monospace,monospace;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-marker--note {
+  fill:rgba(var(--amber-rgb),0.9);
+  stroke:var(--amber);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-marker-i {
+  fill:rgb(var(--bg-rgb));
+  font:700 9pxmonospace;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-marker.hover {
+  stroke-width:1.6;
+  cursor:move;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-marker.selected {
+  fill:var(--amber);
+  stroke:var(--amber);
+  filter:drop-shadow(0 0 7px rgba(var(--amber-rgb),0.6));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-marker.erase-hover {
+  fill:rgba(195,50,75,0.95);
+  stroke:rgba(195,50,75,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .callout-box {
+  fill:rgba(var(--bg-rgb),0.92);
+  stroke:rgba(var(--sky-rgb),0.7);
+  stroke-width:1.2;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .callout-leader {
+  stroke:rgba(var(--sky-rgb),0.7);
+  stroke-width:1.4;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .callout-text {
+  fill:var(--text);
+  font:500 11pxsystem-ui,sans-serif;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .callout-tip {
+  fill:var(--sky);
+  stroke:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .callout-box.preview {
+  fill:rgba(var(--bg-rgb),0.6);
+  stroke-dasharray:6 4;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .callout-leader.preview {
+  stroke-dasharray:6 4;
+  opacity:0.85;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .callout-box.hover {
+  stroke-width:1.8;
+  cursor:move;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .callout-leader.hover {
+  stroke-width:2;
+  cursor:move;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .callout-tip.hover {
+  cursor:move;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .callout-box.selected {
+  stroke:var(--amber);
+  stroke-width:1.8;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .callout-leader.selected {
+  stroke:var(--amber);
+  stroke-width:2;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .callout-tip.selected {
+  fill:var(--amber);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .callout-box.erase-hover {
+  stroke:rgba(195,50,75,0.9);
+  fill:rgba(195,50,75,0.12);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .callout-leader.erase-hover {
+  stroke:rgba(195,50,75,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .callout-tip.erase-hover {
+  fill:rgba(195,50,75,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .callout-text.erase-hover {
+  fill:rgba(195,50,75,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-loupe-band {
+  fill:rgba(var(--sky-rgb),0.07);
+  stroke:rgba(var(--sky-rgb),0.55);
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-loupe-band.preview {
+  stroke-dasharray:6 4;
+  fill:rgba(var(--sky-rgb),0.05);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-loupe-band.hover {
+  stroke-width:1.6;
+  cursor:move;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-loupe-band.selected {
+  stroke:var(--amber);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-loupe-band.erase-hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-loupe-panel.erase-hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-loupe-chip.erase-hover {
+  stroke:rgba(195,50,75,0.9);
+  fill:rgba(195,50,75,0.08);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-loupe-cover {
+  fill:rgb(var(--bg-rgb));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-loupe-trap {
+  fill:rgba(var(--sky-rgb),0.05);
+  stroke:rgba(var(--sky-rgb),0.25);
+  stroke-width:0.75;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-loupe-panel {
+  fill:rgb(var(--bg-rgb));
+  stroke:rgba(var(--sky-rgb),0.5);
+  stroke-width:1;
+  filter:drop-shadow(0 2px 10px rgba(0,0,0,0.35));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-loupe-panel.hover {
+  stroke-width:1.6;
+  cursor:move;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-loupe-panel.selected {
+  stroke:var(--amber);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg rect.lp-up {
+  fill:rgb(34,211,163);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg rect.lp-dn {
+  fill:rgb(255,85,119);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg line.lp-up {
+  stroke:rgba(34,211,163,0.9);
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg line.lp-dn {
+  stroke:rgba(255,85,119,0.9);
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .lp-vol {
+  fill:rgba(var(--muted-rgb),0.35);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-loupe-chip {
+  fill:rgba(var(--sky-rgb),0.12);
+  stroke:rgba(var(--sky-rgb),0.45);
+  stroke-width:0.75;
+  cursor:pointer;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-loupe-chip-text {
+  fill:var(--sky);
+  font-size:10px;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-loupe-label {
+  fill:rgba(var(--muted-rgb),0.9);
+  font-size:9px;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-measure-zone {
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-measure-zone.up {
+  fill:rgba(34,211,163,0.10);
+  stroke:rgba(34,211,163,0.5);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-measure-zone.dn {
+  fill:rgba(255,85,119,0.10);
+  stroke:rgba(255,85,119,0.5);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-measure-zone.preview {
+  stroke-dasharray:6 4;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-measure-zone.hover {
+  cursor:move;
+  stroke-width:1.6;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-measure-zone.selected {
+  stroke:var(--amber);
+  stroke-width:1.6;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-measure-zone.erase-hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-measure-box.erase-hover {
+  stroke:rgba(195,50,75,0.9);
+  fill:rgba(195,50,75,0.10);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-measure-arrow {
+  stroke-width:1.6;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-measure-arrow.up {
+  stroke:rgba(34,211,163,0.9);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-measure-arrow.dn {
+  stroke:rgba(255,85,119,0.9);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-measure-head.up {
+  fill:rgba(34,211,163,0.9);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-measure-head.dn {
+  fill:rgba(255,85,119,0.9);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-measure-box.up {
+  fill:rgba(13,38,32,0.92);
+  stroke:rgba(34,211,163,0.55);
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-measure-box.dn {
+  fill:rgba(42,18,26,0.92);
+  stroke:rgba(255,85,119,0.55);
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-measure-box.hover {
+  stroke-width:1.6;
+  cursor:move;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-fill {
+  stroke:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-fill.up {
+  fill:rgba(34,211,163,0.07);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-fill.dn {
+  fill:rgba(255,85,119,0.07);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-fill.preview.up {
+  fill:rgba(34,211,163,0.13);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-fill.preview.dn {
+  fill:rgba(255,85,119,0.13);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-edge.preview {
+  stroke-dasharray:6 4;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-fill.hover {
+  cursor:move;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-fill.selected {
+  stroke:var(--amber);
+  stroke-width:1.2;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-fill.erase-hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-box.erase-hover {
+  stroke:rgba(195,50,75,0.9);
+  fill:rgba(195,50,75,0.10);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-edge {
+  stroke-width:1.3;
+  fill:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-edge.up {
+  stroke:rgba(34,211,163,0.7);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-edge.dn {
+  stroke:rgba(255,85,119,0.7);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-arrow {
+  stroke-width:1.6;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-arrow.up {
+  stroke:rgba(34,211,163,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-arrow.dn {
+  stroke:rgba(255,85,119,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-head.up {
+  fill:rgba(34,211,163,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-head.dn {
+  fill:rgba(255,85,119,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-box.up {
+  fill:rgba(13,38,32,0.92);
+  stroke:rgba(34,211,163,0.55);
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-box.dn {
+  fill:rgba(42,18,26,0.92);
+  stroke:rgba(255,85,119,0.55);
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-box.hover {
+  stroke-width:1.6;
+  cursor:move;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-box.selected {
+  stroke:var(--amber);
+  stroke-width:1.6;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-measure-text,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .range3-text,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .qfib-card-text,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .nullodds-card-text,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-card-text,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-card-text,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .levelaudit-card-text {
+  fill:rgba(230,237,243,0.95);
+  font-family:monospaceui-monospace,monospace;
+  font-size:10px;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .pf-count-label {
+  fill:rgba(230,237,243,0.95);
+  font-family:monospaceui-monospace,monospace;
+  font-size:10px;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .channel-width-handle.erase-hover {
+  fill:rgba(195,50,75,0.98);
+  stroke:rgba(80,10,20,0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .qfib-impulse {
+  stroke:rgba(125,211,252,0.75);
+  stroke-width:1.4;
+  stroke-dasharray:4 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .qfib-impulse.preview {
+  opacity:0.7;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .qfib-impulse.erase-hover {
+  stroke:rgba(195,50,75,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .qfib-line {
+  stroke:rgba(125,211,252,0.55);
+  stroke-width:1.1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .qfib-line.provisional {
+  stroke-dasharray:4 3;
+  opacity:0.7;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .qfib-label {
+  fill:rgba(186,230,253,0.92);
+  font:9pxmonospaceui-monospace,monospace;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .qfib-label.provisional {
+  fill:rgba(186,230,253,0.6);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .qfib-card {
+  fill:rgba(12,22,31,0.92);
+  stroke:rgba(125,211,252,0.5);
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .qfib-card.hover {
+  stroke-width:1.5;
+  cursor:move;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .qfib-card.selected {
+  stroke:var(--amber);
+  stroke-width:1.5;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .qfib-card.provisional {
+  stroke-dasharray:4 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .qfib-card.erase-hover {
+  stroke:rgba(195,50,75,0.9);
+  fill:rgba(195,50,75,0.10);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .nullodds-reward {
+  fill:rgba(var(--mint-rgb),0.07);
+  stroke:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .nullodds-risk {
+  fill:rgba(var(--ruby-rgb),0.07);
+  stroke:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .nullodds-entry {
+  stroke:var(--text);
+  stroke-width:1.3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .nullodds-entry.hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .nullodds-entry.selected {
+  stroke-width:1.8;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .nullodds-tgt {
+  stroke:rgba(var(--mint-rgb),0.85);
+  stroke-width:1.2;
+  stroke-dasharray:5 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .nullodds-stop {
+  stroke:rgba(var(--ruby-rgb),0.85);
+  stroke-width:1.2;
+  stroke-dasharray:5 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .nullodds-entry.preview,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .nullodds-tgt.preview,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .nullodds-stop.preview {
+  stroke-dasharray:3 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .nullodds-card {
+  fill:rgba(12,22,31,0.92);
+  stroke:rgba(125,211,252,0.5);
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .nullodds-card.selected {
+  stroke:var(--amber);
+  stroke-width:1.5;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .nullodds-card.provisional {
+  stroke-dasharray:4 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .nullodds-card.no-edge {
+  stroke:rgba(150,162,174,0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .nullodds-card.below-null {
+  stroke:rgba(225,95,95,0.72);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .nullodds-card.erase-hover {
+  stroke:rgba(195,50,75,0.9);
+  fill:rgba(195,50,75,0.10);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .nullodds-reward.erase-hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .nullodds-risk.erase-hover {
+  stroke:rgba(195,50,75,0.9);
+  fill:rgba(195,50,75,0.12);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-axis {
+  stroke:rgba(125,211,252,0.55);
+  stroke-width:1.2;
+  stroke-dasharray:4 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-axis.hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-axis.selected {
+  stroke-width:1.6;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-axis.preview {
+  opacity:0.7;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-band {
+  fill:rgba(125,211,252,0.08);
+  stroke:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-band.provisional {
+  fill:rgba(125,211,252,0.045);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-ep {
+  stroke:rgba(125,211,252,0.6);
+  stroke-width:1.1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-ep.provisional {
+  stroke-dasharray:4 3;
+  opacity:0.7;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-ex {
+  stroke:rgba(186,230,253,0.5);
+  stroke-width:1;
+  stroke-dasharray:3 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-ex.provisional {
+  opacity:0.6;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-ref {
+  stroke:rgba(var(--amber-rgb),0.7);
+  stroke-width:1.2;
+  stroke-dasharray:6 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-ref.preview {
+  opacity:0.7;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-label {
+  fill:rgba(186,230,253,0.92);
+  font:9pxmonospaceui-monospace,monospace;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-label.provisional {
+  fill:rgba(186,230,253,0.6);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-card {
+  fill:rgba(12,22,31,0.92);
+  stroke:rgba(125,211,252,0.5);
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-card.hover {
+  stroke-width:1.5;
+  cursor:move;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-card.selected {
+  stroke:var(--amber);
+  stroke-width:1.5;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-card.provisional {
+  stroke-dasharray:4 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-card.erase-hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-band.erase-hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-axis.erase-hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-ref.erase-hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-ep.erase-hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-ex.erase-hover {
+  stroke:rgba(195,50,75,0.9);
+  fill:rgba(195,50,75,0.10);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .volcone-label.erase-hover {
+  fill:rgba(195,50,75,0.9);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-axis {
+  stroke:rgba(94,234,212,0.55);
+  stroke-width:1.2;
+  stroke-dasharray:4 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-axis.hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-axis.selected {
+  stroke-width:1.6;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-axis.preview {
+  opacity:0.7;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-target {
+  stroke:rgba(var(--amber-rgb),0.7);
+  stroke-width:1.2;
+  stroke-dasharray:6 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-target.provisional {
+  opacity:0.7;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-median {
+  stroke:rgba(94,234,212,0.85);
+  stroke-width:1.4;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-median.provisional {
+  stroke-dasharray:4 3;
+  opacity:0.7;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-median-wick {
+  stroke:rgba(94,234,212,0.55);
+  stroke-width:1;
+  stroke-dasharray:3 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-median-wick.provisional {
+  opacity:0.6;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-label {
+  fill:rgba(153,246,228,0.92);
+  font:9pxmonospaceui-monospace,monospace;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-label.provisional {
+  fill:rgba(153,246,228,0.6);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-card {
+  fill:rgba(12,22,31,0.92);
+  stroke:rgba(94,234,212,0.5);
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-card.hover {
+  stroke-width:1.5;
+  cursor:move;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-card.selected {
+  stroke:var(--amber);
+  stroke-width:1.5;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-card.provisional {
+  stroke-dasharray:4 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-card.erase-hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-axis.erase-hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-target.erase-hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-median.erase-hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-median-wick.erase-hover {
+  stroke:rgba(195,50,75,0.9);
+  fill:rgba(195,50,75,0.10);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .timeruler-label.erase-hover {
+  fill:rgba(195,50,75,0.9);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .levelaudit-fill {
+  fill:rgba(94,234,212,0.06);
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .levelaudit-fill.hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .levelaudit-fill.selected {
+  fill:rgba(94,234,212,0.11);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .levelaudit-fill.preview {
+  fill:rgba(94,234,212,0.10);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .levelaudit-edge {
+  stroke:rgba(94,234,212,0.6);
+  stroke-width:1.2;
+  stroke-dasharray:5 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .levelaudit-edge.hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .levelaudit-edge.selected {
+  stroke:rgba(94,234,212,0.95);
+  stroke-width:1.6;
+  cursor:ns-resize;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .levelaudit-edge.preview {
+  stroke:rgba(94,234,212,0.8);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .levelaudit-touch {
+  stroke:rgba(94,234,212,0.85);
+  stroke-width:1.4;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .levelaudit-touch.break {
+  stroke:rgba(var(--ruby-rgb),0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .levelaudit-touch.dot {
+  fill:rgba(94,234,212,0.95);
+  stroke:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .levelaudit-touch.break.dot {
+  fill:rgba(var(--ruby-rgb),0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .levelaudit-touch.pivot {
+  stroke-width:1.9;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .levelaudit-card {
+  fill:rgba(12,22,31,0.92);
+  stroke:rgba(94,234,212,0.5);
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .levelaudit-card.hover {
+  stroke-width:1.5;
+  cursor:move;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .levelaudit-card.selected {
+  stroke:var(--amber);
+  stroke-width:1.5;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .levelaudit-card.provisional {
+  stroke-dasharray:4 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .levelaudit-fill.erase-hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .levelaudit-edge.erase-hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .levelaudit-card.erase-hover {
+  stroke:rgba(195,50,75,0.9);
+  fill:rgba(195,50,75,0.10);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pos-reward {
+  fill:rgba(var(--mint-rgb),0.10);
+  stroke:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pos-risk {
+  fill:rgba(var(--ruby-rgb),0.10);
+  stroke:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pos-entry {
+  stroke:var(--text);
+  stroke-width:1.4;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pos-entry.hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pos-entry.selected {
+  stroke-width:1.9;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pos-tgt {
+  stroke:rgba(var(--mint-rgb),0.9);
+  stroke-width:1.2;
+  stroke-dasharray:5 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pos-stop {
+  stroke:rgba(var(--ruby-rgb),0.9);
+  stroke-width:1.2;
+  stroke-dasharray:5 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pos-box {
+  fill:rgba(var(--bg-rgb),0.92);
+  stroke:var(--line-2);
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pos-box.sel {
+  stroke:var(--amber);
+  stroke-width:1.4;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pos-box.warn {
+  stroke:var(--ruby);
+  stroke-width:1.6;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pos-text {
+  font:600 9pxmonospaceui-monospace,monospace;
+  fill:var(--text);
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pos-reward.erase-hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pos-risk.erase-hover,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-pos-box.erase-hover {
+  stroke:rgba(195,50,75,0.9);
+  fill:rgba(195,50,75,0.12);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-lad-tp {
+  stroke:rgba(var(--mint-rgb),0.7);
+  stroke-width:1.1;
+  stroke-dasharray:4 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-lad-tp.hit {
+  stroke:rgba(var(--mint-rgb),1);
+  stroke-width:1.5;
+  stroke-dasharray:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-lad-tp.indet {
+  stroke:var(--amber);
+  stroke-width:1.4;
+  stroke-dasharray:2 2;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-lad-tp.preview {
+  stroke:rgba(var(--mint-rgb),0.45);
+  stroke-width:1;
+  stroke-dasharray:3 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-lad-be {
+  stroke:rgba(var(--mint-rgb),0.95);
+  stroke-width:1.6;
+  stroke-dasharray:2 4;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-lad-tplab {
+  font:600 9pxmonospaceui-monospace,monospace;
+  fill:rgba(var(--mint-rgb),0.95);
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-lad-tplab.hit {
+  fill:rgba(var(--mint-rgb),1);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-text {
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  fill:var(--text);
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,0.6));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-text.hover {
+  cursor:move;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-text-bg {
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-text-sel {
+  fill:none;
+  stroke:rgba(var(--mint-rgb),0.6);
+  stroke-width:1;
+  stroke-dasharray:4 3;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-text-sel.erase-hover {
+  stroke:rgba(195,50,75,0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-anchor-line {
+  stroke:var(--text);
+  stroke-width:1.4;
+  stroke-dasharray:3 3;
+  fill:none;
+  opacity:0.5;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-line {
+  stroke-width:1;
+  stroke-dasharray:4 3;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-line.lvl-0,
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-line.lvl-100 {
+  stroke:rgba(var(--muted-rgb),0.55);
+  stroke-width:1.3;
+  stroke-dasharray:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-line.lvl-236 {
+  stroke:rgba(245,130,80,0.78);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-line.lvl-382 {
+  stroke:rgba(255,165,60,0.75);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-line.lvl-1618 {
+  stroke:rgba(96,165,235,0.85);
+  stroke-width:1.7;
+  stroke-dasharray:6 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-line.lvl-2 {
+  stroke:rgba(var(--ruby-rgb),0.85);
+  stroke-width:1.7;
+  stroke-dasharray:6 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-line.lvl-1618:not(.no-glow) {
+  filter:drop-shadow(0 0 4px rgba(96,165,235,0.5));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-line.lvl-2:not(.no-glow) {
+  filter:drop-shadow(0 0 4px rgba(var(--ruby-rgb),0.45));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-line.lvl-1618.touched {
+  stroke:rgb(96,165,235);
+  stroke-width:2.2;
+  filter:drop-shadow(0 0 9px rgba(96,165,235,0.85));
+  animation:fib-touch-flash-blue 0.55s ease;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-line.lvl-2.touched {
+  stroke:rgb(var(--ruby-rgb));
+  stroke-width:2.2;
+  filter:drop-shadow(0 0 9px rgba(var(--ruby-rgb),0.85));
+  animation:fib-touch-flash-red 0.55s ease;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-label {
+  font-family:monospace;
+  font-size:10px;
+  fill:rgba(var(--text-rgb),0.6);
+  paint-order:stroke fill;
+  stroke:rgb(var(--bg-rgb));
+  stroke-width:3;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-label.key {
+  font-weight:600;
+  font-size:11px;
+  fill:rgba(var(--text-rgb),0.85);
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .lod-badge {
+  font-family:monospace;
+  font-size:9px;
+  fill:rgba(var(--text-rgb),0.5);
+  paint-order:stroke fill;
+  stroke:rgb(var(--bg-rgb));
+  stroke-width:3;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-anchor-halo {
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-anchor {
+  fill:var(--sky);
+  stroke:rgb(var(--bg-rgb));
+  stroke-width:2;
+  filter:drop-shadow(0 0 6px rgba(var(--sky-rgb),0.6));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-anchor.snapped {
+  fill:var(--amber);
+  filter:drop-shadow(0 0 6px rgba(var(--amber-rgb),0.7));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-anchor-line.hover {
+  stroke-width:2.2;
+  opacity:0.85;
+  cursor:move;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-anchor-line.selected {
+  stroke-width:2.4;
+  opacity:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .fib-anchor.selected {
+  filter:drop-shadow(0 0 9px rgba(var(--sky-rgb),0.85));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-line--glow {
+  filter:drop-shadow(0 0 14px var(--user-line-glow-color, rgba(var(--sky-rgb), 0.85))) drop-shadow(0 0 5px var(--user-line-glow-color, rgba(var(--sky-rgb), 0.85)));
+}
+
+:where(.chart-api-host,.chart-api-grid) .overlay-svg .user-line--blink {
+  animation:line-blink 1.35s ease-in-out infinite;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg text {
+  user-select:none;
+  -webkit-user-select:none;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .grid-line {
+  stroke:var(--line);
+  stroke-width:0.5;
+  stroke-dasharray:3 4;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .grid-line--major {
+  stroke:rgba(var(--text-rgb),0.10);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .catalog-marker {
+  stroke:rgba(var(--text-rgb),0.75);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .grid-line--zero {
+  stroke:rgba(var(--text-rgb),0.22);
+  stroke-width:1;
+  stroke-dasharray:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .time-grid.time-sep--day {
+  stroke:rgba(var(--text-rgb),0.06);
+  stroke-width:1;
+  stroke-dasharray:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .time-grid.time-sep--month {
+  stroke:rgba(var(--text-rgb),0.11);
+  stroke-width:1;
+  stroke-dasharray:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .time-grid.time-sep--year {
+  stroke:rgba(var(--text-rgb),0.17);
+  stroke-width:1;
+  stroke-dasharray:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .price-label {
+  font-family:monospace;
+  font-size:11px;
+  fill:var(--muted);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .time-label {
+  font-family:monospace;
+  font-size:10px;
+  fill:var(--muted);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .time-label.time-year,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .time-label.time-month {
+  fill:var(--text);
+  font-weight:600;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-crosshair {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:5;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 0.09s ease-out;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-crosshair.on {
+  opacity:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-live-pill {
+  position:absolute;
+  top:10px;
+  right:70px;
+  z-index:6;
+  font-family:monospace;
+  font-size:0.66rem;
+  letter-spacing:0.08em;
+  color:var(--mint);
+  background:rgba(var(--mint-rgb),0.10);
+  border:1px solid rgba(var(--mint-rgb),0.34);
+  border-radius:999px;
+  padding:3px 9px;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 0.25s ease;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-live-pill.on {
+  opacity:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-crosshair.xh-echo {
+  opacity:0.55;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-crosshair.xh-echo .xh-h {
+  stroke-dasharray:4 4;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-crosshair .xh-line {
+  stroke:rgba(var(--text-rgb),0.22);
+  stroke-width:1;
+  stroke-dasharray:4 3;
+  fill:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-crosshair .xh-pill-bg {
+  fill:rgba(var(--bg-rgb),0.92);
+  stroke:var(--line-2);
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-crosshair .xh-pill-tx {
+  fill:var(--text);
+  font-family:monospace;
+  font-size:10px;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-crosshair .xy-boxzoom {
+  fill:rgba(var(--mint-rgb),0.08);
+  stroke:rgba(var(--mint-rgb),0.55);
+  stroke-width:1;
+  stroke-dasharray:5 3;
+}
+
+:where(.chart-api-host,.chart-api-grid) .series-tooltip-layer {
+  position:absolute;
+  inset:0;
+  z-index:6;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 0.09s ease-out;
+}
+
+:where(.chart-api-host,.chart-api-grid) .series-tooltip-layer.on {
+  opacity:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .series-tooltip-halo {
+  position:absolute;
+  left:0;
+  top:0;
+  border-radius:999px;
+  border:1.5px solid rgba(var(--mint-rgb),0.9);
+  background:rgba(var(--mint-rgb),0.12);
+  box-shadow:0 0 8px rgba(var(--mint-rgb),0.45);
+}
+
+:where(.chart-api-host,.chart-api-grid) .series-tooltip-card {
+  position:absolute;
+  left:0;
+  top:0;
+  min-width:90px;
+  max-width:240px;
+  background:rgba(var(--bg-rgb),0.94);
+  border:1px solid var(--line-2);
+  border-radius:8px;
+  padding:6px 9px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.55);
+}
+
+:where(.chart-api-host,.chart-api-grid) .series-tooltip-title {
+  font-family:monospace;
+  font-size:10px;
+  letter-spacing:0.04em;
+  color:var(--muted);
+  margin-bottom:3px;
+  white-space:nowrap;
+}
+
+:where(.chart-api-host,.chart-api-grid) .series-tooltip-lines {
+  font-family:monospace;
+  font-size:12px;
+  color:var(--text);
+  font-variant-numeric:tabular-nums;
+}
+
+:where(.chart-api-host,.chart-api-grid) .series-tooltip-lines>div {
+  white-space:nowrap;
+  line-height:1.35;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .wick.up {
+  stroke:#1B8F70;
+  stroke-width:1.0;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .wick.down {
+  stroke:#AB3D54;
+  stroke-width:1.0;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .candles .wick {
+  stroke-linecap:butt;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .candles .wick-fill.up {
+  fill:#1B8F70!important;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .candles .wick-fill.down {
+  fill:#AB3D54!important;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .morph-cdl {
+  animation:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg.reflow-morphing .reflow-ind,
+:where(.chart-api-host,.chart-api-grid) .chart-svg.reflow-morphing .grid,
+:where(.chart-api-host,.chart-api-grid) .chart-svg.reflow-morphing .time-axis,
+:where(.chart-api-host,.chart-api-grid) .chart-svg.reflow-morphing .live-price {
+  will-change:opacity;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg.reflow-holding {
+  animation:reflow-hold-breath 1.6s ease-in-out infinite;
+}
+
+@media (pointer:coarse) {
+:where(.chart-api-host,.chart-api-grid) .chart-svg .chart-pan.panning {
+  will-change:transform;
+}
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .chart-pan,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .chart-pan * {
+  vector-effect:non-scaling-stroke;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vp-space,
+:where(.chart-api-host,.chart-api-grid) .chart-svg .vp-space * {
+  vector-effect:non-scaling-stroke;
+}
+
+@media (max-width:760px) {
+:where(.chart-api-host,.chart-api-grid) .chart-tl-chrome {
+  top:calc(8px + var(--zi-top-h, 0px));
+  left:calc(10px + var(--zi-left-w, 0px));
+  max-width:calc(100% - 130px);
+}
+:where(.chart-api-host,.chart-api-grid) .chart-ohlc-legend {
+  gap:5px;
+  font-size:0.62rem;
+}
+:where(.chart-api-host,.chart-api-grid) .chart-live-pill {
+  right:64px;
+  top:6px;
+}
+:where(.chart-api-host).chart-3d-on .chart-live-pill {
+  right:110px;
+}
+:where(.chart-api-host,.chart-api-grid) .chart-3d-wheel {
+  right:4px;
+}
+}
+
+:where(.chart-api-host).chart-3d-on .candles {
+  visibility:hidden;
+}
+
+:where(.chart-api-host).chart-intro-on .candles {
+  visibility:hidden;
+}
+
+:where(.chart-api-host).chart-gpu-unsupported .candles {
+  visibility:hidden;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-gpu-boundary {
+  position:absolute;
+  inset:0;
+  z-index:8;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:18px 22px;
+  pointer-events:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-gpu-boundary .cgb-title {
+  font-weight:700;
+  font-size:1.02rem;
+  color:var(--text);
+  margin-bottom:6px;
+  background:rgba(var(--bg-rgb),0.88);
+  padding:4px 14px;
+  border-radius:8px;
+}
+
+:where(.chart-api-host).chart-3d-on .chart-overlay {
+  transition:opacity 0.16s linear;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-wheel {
+  position:absolute;
+  right:8px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:6;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  filter:drop-shadow(0 3px 10px rgba(0,0,0,0.55));
+  opacity:0.82;
+  transition:opacity 0.15s;
+  cursor:ns-resize;
+  touch-action:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-wheel:hover,
+:where(.chart-api-host,.chart-api-grid) .chart-3d-wheel.chart-3d-wheel--on,
+:where(.chart-api-host,.chart-api-grid) .chart-3d-wheel.chart-3d-rot--active {
+  opacity:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-wheel-svg {
+  display:block;
+  outline:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-wheel-svg:focus-visible {
+  outline:2px solid rgba(var(--mint-rgb),0.7);
+  outline-offset:2px;
+  border-radius:9px;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-wheel-rim {
+  fill:rgba(var(--bg-2-rgb),0.97);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-wheel-tick {
+  stroke:rgba(var(--text-rgb),0.85);
+  stroke-width:1;
+  stroke-linecap:round;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-wheel-tick--major {
+  stroke:rgba(var(--mint-rgb),0.95);
+  stroke-width:1.5;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-wheel-ridge-hi {
+  stroke:rgba(255,255,255,0.92);
+  stroke-width:0.75;
+  stroke-linecap:round;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-wheel-ridge-hi--major {
+  stroke:rgba(200,255,240,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-wheel-gloss {
+  stroke:rgba(255,255,255,0.22);
+  stroke-width:1.2;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-wheel-gloss--bottom {
+  stroke:rgba(255,255,255,0.08);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-wheel-index {
+  stroke:rgb(var(--mint-rgb));
+  stroke-width:1.6;
+  opacity:0.9;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-wheel-index-glow {
+  stroke:rgba(var(--mint-rgb),0.28);
+  stroke-width:5;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-wheel-frame-inner {
+  fill:none;
+  stroke:rgba(0,0,0,0.55);
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-wheel-frame {
+  fill:none;
+  stroke:rgba(var(--text-rgb),0.16);
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-wheel--on .chart-3d-wheel-frame,
+:where(.chart-api-host,.chart-api-grid) .chart-3d-rot--active .chart-3d-wheel-frame {
+  stroke:rgba(var(--mint-rgb),0.22);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-wheel-readout {
+  font:600 10px/1monospaceui-monospace,monospace;
+  color:rgba(var(--text-rgb),0.82);
+  background:rgba(var(--bg-2-rgb),0.85);
+  border-radius:4px;
+  padding:1px 4px;
+  border:1px solid transparent;
+  transition:color 0.18s,border-color 0.18s,box-shadow 0.18s;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-wheel--on .chart-3d-wheel-readout {
+  color:rgb(var(--mint-rgb));
+  border-color:rgba(var(--mint-rgb),0.3);
+  box-shadow:0 0 9px rgba(var(--mint-rgb),0.22);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-ball {
+  position:absolute;
+  right:6px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:6;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  opacity:0.82;
+  transition:opacity 0.15s;
+  cursor:grab;
+  touch-action:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-ball:active {
+  cursor:grabbing;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-ball:hover,
+:where(.chart-api-host,.chart-api-grid) .chart-3d-ball.chart-3d-ball--on,
+:where(.chart-api-host,.chart-api-grid) .chart-3d-ball.chart-3d-rot--active {
+  opacity:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-ball-canvas {
+  display:block;
+  outline:none;
+  border-radius:50%;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-ball-canvas:focus-visible {
+  outline:2px solid rgba(var(--mint-rgb),0.7);
+  outline-offset:3px;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-ball-readout {
+  font:600 10px/1monospaceui-monospace,monospace;
+  color:rgba(var(--text-rgb),0.82);
+  background:rgba(var(--bg-2-rgb),0.85);
+  border-radius:4px;
+  padding:1px 5px;
+  border:1px solid transparent;
+  transition:color 0.18s,border-color 0.18s,box-shadow 0.18s;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-ball--on .chart-3d-ball-readout {
+  color:rgb(var(--mint-rgb));
+  border-color:rgba(var(--mint-rgb),0.3);
+  box-shadow:0 0 9px rgba(var(--mint-rgb),0.22);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-roulette {
+  position:absolute;
+  left:50%;
+  bottom:38px;
+  transform:translateX(-50%);
+  z-index:6;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  filter:drop-shadow(0 3px 10px rgba(0,0,0,0.55));
+  opacity:0.82;
+  transition:opacity 0.15s;
+  cursor:ew-resize;
+  touch-action:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-roulette:hover,
+:where(.chart-api-host,.chart-api-grid) .chart-3d-roulette.chart-3d-roulette--on,
+:where(.chart-api-host,.chart-api-grid) .chart-3d-roulette.chart-3d-rot--active {
+  opacity:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-roulette-svg {
+  display:block;
+  outline:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-roulette-svg:focus-visible {
+  outline:2px solid rgba(var(--mint-rgb),0.7);
+  outline-offset:2px;
+  border-radius:9px;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-roulette-rim {
+  fill:rgba(var(--bg-2-rgb),0.97);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-roulette-tick {
+  stroke:rgba(var(--text-rgb),0.85);
+  stroke-width:1;
+  stroke-linecap:round;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-roulette-tick--major {
+  stroke:rgba(var(--mint-rgb),0.95);
+  stroke-width:1.5;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-roulette-ridge-hi {
+  stroke:rgba(255,255,255,0.92);
+  stroke-width:0.75;
+  stroke-linecap:round;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-roulette-ridge-hi--major {
+  stroke:rgba(200,255,240,0.95);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-roulette-gloss {
+  stroke:rgba(255,255,255,0.22);
+  stroke-width:1.2;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-roulette-gloss--far {
+  stroke:rgba(255,255,255,0.08);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-roulette-index {
+  stroke:rgb(var(--mint-rgb));
+  stroke-width:1.6;
+  opacity:0.9;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-roulette-index-glow {
+  stroke:rgba(var(--mint-rgb),0.28);
+  stroke-width:5;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-roulette-frame-inner {
+  fill:none;
+  stroke:rgba(0,0,0,0.55);
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-roulette-frame {
+  fill:none;
+  stroke:rgba(var(--text-rgb),0.16);
+  stroke-width:1;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-rot--active .chart-3d-roulette-frame {
+  stroke:rgba(var(--mint-rgb),0.22);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-roulette-readout {
+  font:600 10px/1monospaceui-monospace,monospace;
+  color:rgba(var(--text-rgb),0.82);
+  background:rgba(var(--bg-2-rgb),0.85);
+  border-radius:4px;
+  padding:1px 4px;
+  border:1px solid transparent;
+  transition:color 0.18s,border-color 0.18s,box-shadow 0.18s;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-roulette--on .chart-3d-roulette-readout {
+  color:rgb(var(--mint-rgb));
+  border-color:rgba(var(--mint-rgb),0.3);
+  box-shadow:0 0 9px rgba(var(--mint-rgb),0.22);
+}
+
+@media (min-width:761px) {
+:where(.chart-api-host).chart-3d-on .chart-live-pill {
+  right:290px;
+}
+}
+
+@media (pointer:coarse) {
+:where(.chart-api-host,.chart-api-grid) .chart-3d-wheel {
+  transform:translateY(-50%) scale(1.3);
+  transform-origin:right center;
+}
+:where(.chart-api-host,.chart-api-grid) .chart-3d-ball {
+  transform:translateY(-50%) scale(1.12);
+  transform-origin:right center;
+}
+:where(.chart-api-host,.chart-api-grid) .chart-3d-roulette {
+  transform:translateX(-50%) scale(1.2);
+  transform-origin:center bottom;
+}
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-rot--inbar .chart-3d-wheel-readout,
+:where(.chart-api-host,.chart-api-grid) .chart-3d-rot--inbar .chart-3d-ball-readout,
+:where(.chart-api-host,.chart-api-grid) .chart-3d-rot--inbar .chart-3d-roulette-readout {
+  display:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-rot--inbar.chart-3d-roulette .chart-3d-roulette-svg {
+  height:26px;
+  width:auto;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-rot--inbar.chart-3d-wheel .chart-3d-wheel-svg {
+  height:30px;
+  width:auto;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-3d-rot--inbar.chart-3d-wheel,
+:where(.chart-api-host,.chart-api-grid) .chart-3d-rot--inbar.chart-3d-ball {
+  transform:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg.intro {
+  --intro-stagger: 12ms;
+  --intro-orb-dur: 0.50s;
+  --intro-cdl-dur: 0.36s;
+  --intro-cdl-offset: 0.14s;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg.intro.intro-quick {
+  --intro-stagger: 6ms;
+  --intro-orb-dur: 0.29s;
+  --intro-cdl-dur: 0.20s;
+  --intro-cdl-offset: 0.08s;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg.intro .cdl.anim .orb {
+  animation:orb-burst var(--intro-orb-dur) cubic-bezier(0.22,0.7,0.36,1) forwards;
+  animation-delay:calc(var(--i, 0)*var(--intro-stagger));
+  filter:blur(0.5px);
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg.intro .cdl.anim .wick {
+  opacity:0;
+  transform-origin:center;
+  transform-box:fill-box;
+  animation:cdl-emerge var(--intro-cdl-dur) cubic-bezier(0.22,1.5,0.36,1) forwards;
+  animation-delay:calc(var(--i, 0)*var(--intro-stagger) + var(--intro-cdl-offset));
+}
+
+@media (prefers-reduced-motion:reduce) {
+:where(.chart-api-host,.chart-api-grid) .chart-svg.intro .cdl.anim .wick {
+  animation:none!important;
+  opacity:1!important;
+  transform:none!important;
+  filter:none!important;
+}
+:where(.chart-api-host,.chart-api-grid) .chart-svg.intro .cdl.anim .orb {
+  animation:none!important;
+  opacity:0!important;
+}
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg path[class^="flux-"],
+:where(.chart-api-host,.chart-api-grid) .chart-svg path[class*=" flux-"] {
+  stroke:var(--ind-color, #22d3a3);
+  fill:none;
+  stroke-width:1.4;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg path.flux-fill {
+  stroke:none;
+  fill:var(--ind-color, #22d3a3);
+  opacity:0.10;
+}
+
+:where(.chart-api-host,.chart-api-grid) .chart-svg path.flux-signal {
+  stroke:none;
+  fill:var(--ind-color, #22d3a3);
+}
+
+:where(.chart-api-host,.chart-api-grid) .dgrid-scroller {
+  height:100%;
+  overflow:auto;
+  overscroll-behavior:contain;
+  overflow-anchor:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .dgrid-head {
+  position:sticky;
+  top:0;
+  z-index:2;
+  display:grid;
+  grid-template-columns:var(--dgrid-cols);
+  min-width:max-content;
+  background:rgba(var(--bg-2-rgb),1);
+  border-bottom:1px solid var(--line-2);
+}
+
+:where(.chart-api-host,.chart-api-grid) .dgrid-th {
+  height:var(--dgrid-row-h);
+  line-height:var(--dgrid-row-h);
+  padding:0 12px;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  font-size:var(--dgrid-head-text, 10px);
+  font-weight:600;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+:where(.chart-api-host,.chart-api-grid) .dgrid-spacer {
+  position:relative;
+  min-width:max-content;
+}
+
+:where(.chart-api-host,.chart-api-grid) .dgrid-win {
+  position:absolute;
+  top:0;
+  left:0;
+  min-width:100%;
+  will-change:transform;
+}
+
+:where(.chart-api-host,.chart-api-grid) .dgrid-row {
+  display:grid;
+  grid-template-columns:var(--dgrid-cols);
+  min-width:max-content;
+  height:var(--dgrid-row-h);
+  border-bottom:1px solid var(--line);
+}
+
+:where(.chart-api-host,.chart-api-grid) .dgrid-row.off {
+  display:none;
+}
+
+:where(.chart-api-host,.chart-api-grid) .dgrid-row.odd {
+  background:rgba(var(--text-rgb),0.025);
+}
+
+:where(.chart-api-host,.chart-api-grid) .dgrid-row:hover {
+  background:rgba(var(--mint-rgb),0.07);
+}
+
+:where(.chart-api-host,.chart-api-grid) .dgrid-row.is-active {
+  background:rgba(var(--mint-rgb),0.12);
+  box-shadow:inset 2px 0 0 var(--mint);
+}
+
+:where(.chart-api-host,.chart-api-grid) .dgrid-td {
+  line-height:calc(var(--dgrid-row-h) - 1px);
+  padding:0 12px;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
+:where(.chart-api-host,.chart-api-grid) .dgrid-td.num {
+  font-family:var(--dgrid-font-num);
+  font-variant-numeric:tabular-nums;
+}
+
+:where(.chart-api-host,.chart-api-grid) .dgrid-td.txt {
+  font-family:var(--dgrid-font-ui);
+}
+
+:where(.chart-api-host,.chart-api-grid) .dgrid-th.right,
+:where(.chart-api-host,.chart-api-grid) .dgrid-td.right {
+  text-align:right;
+}
+
+:where(.chart-api-host,.chart-api-grid) .combo__opt.is-focus {
+  background:rgba(var(--mint-rgb),0.10);
+  color:var(--mint);
+}
+
+:where(.chart-api-host,.chart-api-grid) .combo__opt.is-current {
+  color:var(--mint);
+  background:rgba(var(--mint-rgb),0.06);
+  font-weight:600;
+}
+
+:where(.chart-api-host,.chart-api-grid) .combo__opt.is-disabled {
+  color:var(--muted);
+  cursor:default;
+}
+
+:where(.chart-api-host,.chart-api-grid) .combo__opt.is-disabled.is-focus,
+:where(.chart-api-host,.chart-api-grid) .combo__opt.is-disabled:hover {
+  background:transparent;
+  color:var(--muted);
+}
+
+@keyframes fib-touch-flash-blue{0%{filter:drop-shadow(0 0 12px rgba(96,165,235,1));stroke-width:3.2}100%{filter:drop-shadow(0 0 9px rgba(96,165,235,0.85));stroke-width:2.2}}
+
+@keyframes fib-touch-flash-red{0%{filter:drop-shadow(0 0 12px rgba(var(--ruby-rgb),1));stroke-width:3.2}100%{filter:drop-shadow(0 0 9px rgba(var(--ruby-rgb),0.85));stroke-width:2.2}}
+
+@keyframes line-blink{0%,100%{opacity:1}50%{opacity:0.22}}
+
+@keyframes reflow-hold-breath{0%,100%{filter:saturate(0.46)}50%{filter:saturate(0.64)}}
+
+@keyframes orb-burst{0%{opacity:0;transform:scale(0.15)}22%{opacity:0.95;transform:scale(1.2)}60%{opacity:0.55;transform:scale(1.7)}100%{opacity:0;transform:scale(2.0)}}
+
+@keyframes cdl-emerge{0%{opacity:0;transform:scaleY(0.1);filter:brightness(2.2)}50%{opacity:1;transform:scaleY(1.1);filter:brightness(1.4)}100%{opacity:1;transform:scaleY(1);filter:brightness(1)}}

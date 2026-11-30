@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chart API Gallery</title>
+  <link rel="stylesheet" href="../dist/chart.css">
+  <style>
+    :root { color-scheme: dark; background: #0b0e15; color: #edf2f9; font: 15px system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px; }
+    main { max-width: 870px; margin-inline: auto; }
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 16px; }
+    nav div { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+    nav a { color: #a8b5c9; font-size: 0.87rem; }
+    select { background: #171e2c; border: 1px solid #364259; border-radius: 6px; color: inherit; font: inherit; padding: 7px 10px; }
+    article { padding: 20px 18px 16px; border: 1px solid #253249; border-radius: 13px; background: #121a27; }
+    header { display: flex; align-items: end; justify-content: space-between; gap: 4px 14px; flex-wrap: wrap; margin: 0 3px 13px; }
+    h1 { font-size: 23px; margin: 0; font-weight: 630; letter-spacing: -0.035em; }
+    #data { font-size: 11px; color: #a7b5ce; margin: 3px 0; }
+    #plot { width: 100%; height: clamp(300px, 57vh, 415px); border: 1px solid #1f2c40; border-radius: 8px; background: #0b111c; overflow: hidden; }
+    #plot[data-kind="grid"] { padding: 14px; }
+    #fault { color: #ff969f; margin-top: 12px; }
+    .capture body { padding: 0; }
+    .capture nav, .capture #fault { display: none; }
+    .capture main { max-width: none; }
+    .capture #plot { height: 353px; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav>
+      <div>
+        <label for="sample">Chart type</label>
+        <select id="sample"></select>
+      </div>
+      <a id="language" href="?lang=fr">Français</a>
+    </nav>
+    <article id="preview">
+      <header><h1 id="title">Chart API</h1><p id="data"></p></header>
+      <div id="plot"></div>
+    </article>
+    <p id="fault" role="alert" hidden></p>
+  </main>
+  <script type="module" src="./gallery.mjs"></script>
+</body>
+</html>

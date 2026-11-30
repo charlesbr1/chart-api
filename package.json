@@ -21,7 +21,8 @@
     "build:det-math": "node scripts/build-det-math.mjs",
     "test": "npm run build && node scripts/check-types.mjs && node --test test/*.test.mjs src/chart/*.test.mjs src/chart-render/*.test.mjs",
     "test:browser": "npm run build && node --test test/browser.mjs",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "capture:gallery": "npm run build && node scripts/capture-gallery.mjs"
   },
   "devDependencies": {
     "assemblyscript": "0.27.37",
